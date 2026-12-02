@@ -17,6 +17,7 @@ For live intake, choose Gemini or OpenAI when prompted and enter your own API
 key. The prompt keeps the key hidden and uses it for this session. The launcher
 also recognises `GEMINI_API_KEY` or `OPEN_AI_KEY` in your environment or local
 `.env`. To try the saved demo without a key, press Enter, choose a prepared
-garment, turn on **Developer mode**, and open **Models → View saved Gemini run**.
+garment and turn on **Developer mode** to open its saved Gemini run. Choose
+**Set up live run** to select a classifier and interview agent for a new assessment.
 
 Keep the terminal open while using the demo. Press Ctrl+C to stop the server.

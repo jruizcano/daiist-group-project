@@ -1261,3 +1261,140 @@ footer.shell {margin:8px auto 0!important;padding:5px 0;font-size:12px}
 
 
 @media(min-width:701px){.garment:has(#viewEditor:not([hidden])) .photo-stage{height:clamp(120px,calc(100dvh - 512px),420px)}}
+
+.developer .seller-only {display:none!important}
+.heading h1>span:not(.period) {color:inherit}
+.header-actions {display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-actions .primary,.header-actions .outline {min-height:38px;margin:0}
+.developer #studio .heading {margin:24px 0 16px}
+.developer #studio .heading h1 {font-size:clamp(38px,3.8vw,56px);margin:0}
+.developer #purpose {color:#506158;font-size:14px}
+#runSummary {
+  color:#f8faf1;background:#183c30;border:1px solid #16362b;border-radius:10px;
+  padding:15px 23px 20px;margin-bottom:16px;font-variant-numeric:tabular-nums;
+}
+.summary-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.summary-head .overline {color:#d3eb91;letter-spacing:.1em}
+#summaryModels {color:#e2ebdf;font-size:12px}
+#metrics {display:grid;grid-template-columns:1.55fr repeat(4,1fr);margin:0;gap:0}
+#metrics>div {min-width:0;border-left:1px solid #507060;padding:0 12px 0 clamp(12px,2.1vw,32px)}
+#metrics>div:first-child {padding-left:0;border:0}
+#metrics dt {color:#d2dfd4;font-size:13px}
+#metrics dd {margin:3px 0 0;font:600 clamp(21px,2.1vw,32px)/1.13 "DM Sans","Segoe UI",sans-serif;letter-spacing:-.04em}
+#metrics>div:first-child dd {color:#e1f3b2}
+.run-settings {display:grid;grid-template-columns:minmax(320px,1.3fr) minmax(160px,.8fr) auto;gap:4px 20px;align-items:center;padding:14px 18px;margin:0 0 14px;background:#eaf0e5;border:1px solid #ccd7c7;border-radius:8px}
+.run-settings .engine-grid {grid-column:1;grid-row:1 / 3;margin:0;gap:14px}
+.run-settings #privacy {grid-column:2;grid-row:2;margin:0;font-size:12px}
+.run-settings .check {grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.run-settings #saved {grid-column:3;grid-row:1 / 3;align-self:center;margin:0;text-underline-offset:4px}
+.developer .studio-grid {grid-template-columns:minmax(0,.92fr) minmax(0,1.07fr) minmax(230px,.80fr);align-items:stretch;gap:14px}
+.developer .studio-grid .panel,.developer .evidence-grid .panel,.developer .records-grid .panel {align-self:stretch;border-radius:8px;padding:17px}
+.developer .studio-grid .garment {position:static;align-self:stretch}
+.developer .garment .photo-stage {height:clamp(160px,17vw,244px)}
+.developer .garment h2 {font-size:clamp(23px,2vw,30px)}
+.developer .garment-foot {gap:6px}
+.developer .thumbs button {width:33px;height:40px}
+.developer .garment-foot p {font-size:12px}
+.developer .journey {display:none}
+.developer .assessment h2 {font-size:clamp(24px,2vw,30px)}
+.developer .assessment .lead {font-size:13px}
+.developer .assessment #priceBox {background:#e8efd9;color:var(--ink);border-left:3px solid #799651;border-radius:3px}
+.developer .assessment #priceBox .overline {color:#405640}
+.developer .assessment #price {font-size:30px}
+.developer .assessment #midpoint {color:#385239;font-size:12px}
+#midpoint span::after {content:" · "}
+.developer .priced-result #decision {display:flex;flex-direction:column}
+.developer .priced-result .facts {order:0}
+.developer .priced-result #priceBox {order:1;margin-top:8px;padding:12px 14px}
+.developer .priced-result #priceBox>.overline,.developer .priced-result #price {display:none}
+.developer .priced-result #midpoint {display:flex;align-items:baseline;justify-content:space-between;margin:0;font:500 13px/1.35 "DM Sans","Segoe UI",sans-serif}
+.developer .priced-result #midpoint span::after {content:none}
+.developer .priced-result #midpoint strong {font-size:20px;letter-spacing:-.03em}
+.developer .archived-result .fact-source {display:none}
+.developer .assessment .facts {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.developer .assessment #restart {display:none}
+.developer #runActions:not(:has(#fallback:not([hidden]))) {display:none}
+.developer #openingHelp {font-size:13px}
+.stage-card h2,.developer .evidence-block h2,.developer .records-grid h2,#monitoring .panel h2 {font:600 19px/1.2 "DM Sans","Segoe UI",sans-serif;letter-spacing:-.035em;margin:0}
+.run-source {font-size:11px;color:#516453}
+.stage-card .steps {display:block;border:none}
+.stage-card .steps>div {display:block;padding:11px 0 12px;border:0;border-top:1px solid #dfe4d9;background:none}
+.stage-card .stage-line,.receipt div,.comparison div {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.stage-line strong {font-size:14px}
+.stage-line b,.receipt dd,.comparison dd {font:600 13px/1.4 "IBM Plex Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.stage-card .steps small {display:block;font-size:12px;margin:2px 0 7px}
+.duration-track {height:4px;background:#e5e9dd;border-radius:4px;overflow:hidden}
+.duration-track i {display:block;width:0;height:100%;background:#60805c}
+.steps>div:nth-child(2) .duration-track i {background:#568194}
+.steps>div:nth-child(3) .duration-track i {background:#9e734a}
+.receipt {margin:8px 0 0}
+.receipt:empty {display:none}
+.receipt div {border-top:1px solid #e3e7dd;padding:7px 0 0;margin-top:7px}
+.receipt dt,.comparison dt {font-size:12px;color:var(--mute)}
+.receipt dd,.comparison dd {margin:0;text-align:right}
+.developer .records-grid,.monitor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;margin:14px 0}
+.developer .evidence-column {min-width:0;display:grid;gap:14px}
+.evidence-block h2,.developer .records-grid h2 {margin-bottom:10px!important}
+.evidence-block h4 {margin:12px 0 6px;font-size:14px}
+.evidence-block .hint {margin:7px 0;font-size:13px}
+#visionPanel {max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+#visionPanel>p,#visionPanel>.evidence-page {grid-column:1/-1}
+#visionPanel .vision-card {margin:3px 0;padding:10px;background:#f2f5ed}
+.vision-card .score-row {margin:6px 0;grid-template-columns:minmax(0,1fr) minmax(14px,.6fr) 44px}
+.evidence-block #pricePanel:has(.band-list) {display:block}
+.comparison {margin:8px 0 12px}
+.comparison div {padding:9px 0;border-bottom:1px solid var(--line)}
+.comparison dd {font-size:15px}
+.comparison div:first-child dd {color:var(--green)}
+.developer #events,.developer #dialogue {list-style:none;padding:0 3px 0 0;max-height:360px;overflow:auto;scrollbar-width:thin}
+.developer #events li,.developer #dialogue li {padding:8px 0;margin:0;border-top:1px solid #e2e6dd;border-bottom:0}
+.developer #events li strong,.developer #dialogue li strong {display:block;color:#385043;font:600 12px/1.4 "DM Sans","Segoe UI",sans-serif}
+.developer #events span {display:block;margin:3px 0 0;white-space:pre-line}
+.developer #events:empty::after {content:"Events appear as the assessment runs.";color:var(--mute)}
+.developer footer.shell {margin-top:20px!important;padding-bottom:15px}
+#monitoring .monitor-grid>section,#monitoring .monitor-grid .panel {height:100%;margin:0;min-width:0}
+#monitoring .monitor-grid .compare-grid {margin:10px 0}
+#monitoring .monitor-grid .batch {padding:10px}
+#monitoring .monitor-grid .batch h3 {font-size:20px}
+#monitoring .monitor-grid .table-wrap {overflow:auto}
+#monitoring .monitor-grid table {min-width:0;font-size:12px}
+#monitoring .monitor-grid td,#monitoring .monitor-grid th {padding:6px 5px}
+@media(max-width:1020px) {
+  .developer .studio-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .developer .stage-card {grid-column:1/-1}
+  .stage-card .steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .receipt {display:flex;gap:20px;flex-wrap:wrap}
+  .run-settings {grid-template-columns:1fr 1fr}
+  .run-settings #saved {grid-column:1 / -1;grid-row:3;justify-self:start}
+  .monitor-grid {grid-template-columns:1fr}
+}
+@media(max-width:700px) {
+  .developer #studio .heading {margin:15px 0 12px;flex-wrap:wrap}
+  .header-actions {flex-wrap:wrap}
+  .header-actions .primary,.header-actions .outline {min-height:34px;padding:5px 9px;font-size:12px}
+  #metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}
+  #metrics>div {padding:0 12px;border:0}
+  #metrics>div:nth-child(odd):not(:first-child) {border-left:1px solid #507060}
+  #metrics>div:first-child {grid-column:1/-1;padding-bottom:9px;border-bottom:1px solid #507060}
+  #metrics>div:nth-child(even) {padding-left:0}
+  #metrics dd {font-size:24px}
+  #runSummary {padding:12px 15px 16px}
+  .summary-head {margin-bottom:8px}
+  #summaryModels {font-size:11px}
+  .developer .studio-grid,.evidence-grid,.developer .records-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .developer .phone-panes {display:none}
+  .developer #page-assessment .studio-grid>.panel {display:block}
+  .developer .studio-grid .assessment {order:1}
+  .developer .studio-grid .stage-card {order:2}
+  .developer .studio-grid .garment {order:3}
+  .developer .garment .photo-stage {height:210px}
+  .stage-card .steps {display:block}
+  .receipt {display:block}
+  .run-settings {display:flex;flex-direction:column;align-items:stretch;gap:9px}
+  .run-settings #saved {align-self:flex-start}
+  .run-settings .engine-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #visionPanel {grid-template-columns:1fr}
+  .developer .mast .brand-sub {display:none}
+  .developer .mast-inner {column-gap:8px}
+  #monitoring .compare-grid {grid-template-columns:1fr}
+}

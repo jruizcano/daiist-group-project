@@ -33,10 +33,21 @@ function paginate(container, items, size, names=null) {
 }
 function openPage(name,focus=false){
   const tab=$("tab-"+name),group=tab.parentElement;
+  if(state.developer){
+    for(const id of ["assessment","history"]){
+      const panel=$("page-"+id);
+      panel.hidden=false;panel.setAttribute("role","region");
+      panel.setAttribute("aria-label",id==="assessment"?"Garment assessment":"Conversation");
+      panel.removeAttribute("aria-labelledby");
+    }
+    return;
+  }
   for(const other of group.querySelectorAll('[role="tab"]')){
     const active=other===tab;
     other.setAttribute("aria-selected",String(active));other.tabIndex=active?0:-1;
-    $(other.getAttribute("aria-controls")).hidden=!active;
+    const panel=$(other.getAttribute("aria-controls"));
+    panel.hidden=!active;panel.setAttribute("role","tabpanel");panel.removeAttribute("aria-label");
+    panel.setAttribute("aria-labelledby",other.id);
   }
   if(focus)tab.focus();
 }
@@ -84,7 +95,9 @@ function controls() {
   const done=["saved","done"].includes(state.mode);
   const step=done?2:state.mode==="setup"?0:1;
   document.querySelectorAll(".journey li").forEach((el,i)=>{if(i===step)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");});
-  $("purpose").textContent=done?"Your assessment is ready. Review the decision and the details behind it.":state.mode==="setup"?"Get a suggested asking price in SEK from two garment photos and a short seller interview.":"Answer the current question to complete your garment assessment.";
+  $("purpose").textContent=state.developer?(state.item?.title||"Garment assessment")+(isCustom()?" · Personal upload":" · Station 3 garment "+(state.item?.id||"")):done?"Your assessment is ready. Review the decision and the details behind it.":state.mode==="setup"?"Get a suggested asking price in SEK from two garment photos and a short seller interview.":"Answer the current question to complete your garment assessment.";
+  show("runSettings",state.mode==="setup");show("setupLive",!state.busy&&state.mode!=="setup");
+  if(state.developer)renderSummary();
   show("pillingHelp",state.mode==="live" && (state.question?.topic==="pilling" || /\bpill(?:ing|s)\b/i.test(state.question?.text||"")));
   const prompt=state.mode==="live" && !state.busy && state.turn?.status==="ask" &&
     state.turn.message.match(/^Is photo (\d+) the front or the back\? For a front\/back pair/);
@@ -114,10 +127,8 @@ function photoDisplay() {
   });controls();
 }
 function event(title, message="") {
-  const li=node("li");li.append(node("strong",title),node("span",message));$("events").append(li);
-  $("eventCount").textContent="("+$("events").children.length+")";
-  paging.set("logPager",Math.floor(($("events").children.length-1)/3));
-  paginate("logPager",[...$("events").children],3);
+  const li=node("li");li.append(node("strong",title),node("span",message));$("events").prepend(li);
+  $("eventCount").textContent=$("events").children.length+" events";
 }
 function progress(stage, complete=false) {
   const steps=document.querySelectorAll(".steps>div");
@@ -127,22 +138,24 @@ function progress(stage, complete=false) {
 }
 function choose(item) {
   state.item=item;state.turn=null;state.mode="setup";state.busy=false;state.seen=new Set();state.didRoles=false;
-  state.totals={tokens:0,seconds:0,cost:0};state.photos=item.photos.map(url=>({url,role:"auto"}));
+  state.totals={tokens:0,seconds:0,cost:0,turns:0,usage:{},stage_seconds:{}};state.photos=item.photos.map(url=>({url,role:"auto"}));
   const front=Object.entries(item.roles).find(([,v])=>v==="front");
   state.index=front?Number(front[0].slice(1))-1:0;
   $("caseLabel").textContent=isCustom()?"Personal upload":"Case "+item.id;
   $("garmentTitle").textContent=item.title;$("garmentMeta").textContent=isCustom()?"JPG, PNG or WebP · up to eight photos":"Station 3 collection · "+item.photos.length+(item.photos.length===1?" photograph":" photographs");
   state.vision=null;state.pricing=null;state.question=null;state.answers=[];state.activity="";state.rawError="";
+  document.querySelector(".assessment").classList.remove("priced-result","archived-result");
+  $("emptyHistory").textContent="Your questions and replies will appear here when the interview starts.";
   paging.clear();openPage("assessment");smallPane(isCustom());
   $("openingHelp").textContent=isCustom()?"Add a front and back photo of one garment. Mention the brand or wear you already know about.":"This sample includes photos and a seller’s note. Select Assess garment to try the interview, or choose a garment to upload your own.";
   $("dialogue").replaceChildren();show("conversation",false);show("emptyHistory",true);
   $("visionPanel").replaceChildren(node("p","Start an assessment to see how the photos were classified.","hint"));
   $("pricePanel").replaceChildren(node("p","A priced assessment shows how each field affects the suggested band.","hint"));
-  $("questionPanel").replaceChildren();show("visionPager",false);show("logPager",false);
+  $("questionPanel").replaceChildren();
   $("note").value=item.note;$("auto").checked=false;show("autoWrap",!isCustom());show("saved",!isCustom());
-  $("traceMode").textContent="Selected models";$("trace").open=false;$("eventCount").textContent="";$("events").replaceChildren();
+  $("eventCount").textContent="";$("events").replaceChildren();
   statePill("Ready");progress(-1);show("setup",true);show("inRun",false);show("answerBox",false);show("decision",false);
-  show("metrics",false);show("rating",false);show("runActions",false);show("fallback",false);
+  show("rating",false);show("runActions",false);show("fallback",false);
   $("like").removeAttribute("aria-pressed");$("dislike").removeAttribute("aria-pressed");$("voteStatus").textContent="";
   $("reply").value="";errorText("runError");photoDisplay();
 }
@@ -153,7 +166,10 @@ function populatePicker() {
     if(item.photos.length){const img=node("img");img.alt="";img.src=item.photos[item.id==="G11"?1:0];btn.append(img);}
     else btn.append(node("span","＋","choice-icon"));
     labels.append(node("strong",item.title),node("small",item.id==="custom"?"Upload your own photos":item.id+" · "+item.photos.length+(item.photos.length===1?" photo":" photos")));
-    btn.append(labels);btn.onclick=()=>{$("picker").close();choose(item);};$("choices").append(btn);
+    btn.append(labels);btn.onclick=()=>{
+      const replay=state.developer&&state.mode==="saved"&&item.saved;
+      $("picker").close();choose(item);if(replay)savedRun();
+    };$("choices").append(btn);
   }
 }
 async function prepareFile(file) {
@@ -195,9 +211,59 @@ async function sendTurn(payload){
   finally{reader.releaseLock();}
   if(!result)throw Error("The connection ended before a decision arrived.");return result;
 }
-function metrics(totals){const box=$("metrics");box.replaceChildren();for(const [label,value] of [
-  ["Elapsed",totals.seconds.toFixed(1)+" s"],["Tokens",number(totals.tokens)],["Est. API cost","€"+totals.cost.toFixed(5)]]){
-    const group=node("div");group.append(node("small",label),node("strong",value));box.append(group);}show("metrics",true);
+function addTurnMetrics(data){
+  const totals=state.totals;
+  totals.turns++;totals.tokens+=data.tokens;totals.seconds+=data.latency_s;totals.cost+=data.cost_eur;
+  for(const field of ["usage","stage_seconds"]){
+    for(const [key,value] of Object.entries(data[field]||{}))totals[field][key]=(totals[field][key]||0)+value;
+  }
+}
+function duration(seconds){
+  if(!Number.isFinite(seconds))return "—";
+  if(seconds>0&&seconds<0.1)return Math.max(1,Math.round(seconds*1000))+" ms";
+  return seconds.toFixed(seconds<1?2:1)+" s";
+}
+function renderSummary(){
+  const saved=state.mode==="saved", setup=state.mode==="setup",failed=state.mode==="error";
+  const data=saved?state.item.saved:state.totals, measured=Boolean(data.turns);
+  const result=saved?data:state.turn;
+  const provider=saved?"gemini":selected("provider"), classifier=saved?"clip":selected("classifier");
+  const cost=data.cost;
+  const source=saved?"Saved evaluation":setup?"Live run setup":failed?"Interrupted · completed turns":"Live assessment";
+  $("summarySource").textContent=source;
+  $("summaryModels").textContent=(classifier==="clip"?"Local CLIP":"OpenAI vision")+" / "+modelNames[provider]+" / CatBoost";
+  const outcome=failed?"Interrupted":result?.status==="complete"?result.price.band.replace(/(\d)-(\d)/,"$1–$2")+" SEK":result?.status?statusNames[result.status]:setup?"Ready":"In progress";
+  const usage=data.usage||{}, stages=data.stage_seconds||{};
+  const calls=Object.entries(usage).filter(([key])=>key.endsWith("_calls"));
+  const listed=[
+    ["Outcome",outcome],["Elapsed time",measured?duration(data.seconds):"—"],
+    ["Tokens",measured?number(data.tokens):"—"],
+    ["Est. API cost",measured?"€"+(cost===0?"0.00":cost.toFixed(6)):"—"],
+    ["API calls",calls.length?String(calls.reduce((sum,[,n])=>sum+n,0)):"—"]
+  ];
+  const cells=$("metrics");
+  if(!cells.childElementCount)for(const [label] of listed){
+    const cell=node("div");cell.append(node("dt",label),node("dd"));cells.append(cell);
+  }
+  listed.forEach(([,value],i)=>{cells.children[i].lastChild.textContent=value;});
+  $("traceMode").textContent=saved?"Recorded":setup?"Awaiting run":failed?"Partial":"Live";
+  const stageValues=[stages.vision_and_intake_overhead==null?null:stages.vision_and_intake_overhead+(stages.openai_vision||0),stages[provider],stages.pricing];
+  const total=stageValues.reduce((sum,s)=>sum+(s||0),0);
+  const outcomeSkips=["review","out_of_scope"].includes(result?.status);
+  const rows=document.querySelectorAll(".stage-card .steps>div");
+  stageValues.forEach((seconds,i)=>{
+    const row=rows[i];
+    const waitingForPrice=i===2&&result?.status==="ask"&&!failed;
+    row.querySelector("b").textContent=(i===2&&outcomeSkips)?"Skipped":waitingForPrice?"Pending":duration(seconds);
+    row.querySelector(".duration-track i").style.width=(total&&seconds?Math.max(.7,100*seconds/total):0)+"%";
+  });
+  const receipt=$("runReceipt");receipt.replaceChildren();
+  if(measured){
+    const items=[];
+    if(Number.isFinite(usage.input_tokens)&&Number.isFinite(usage.output_tokens))items.push(["Input / output tokens",number(usage.input_tokens)+" / "+number(usage.output_tokens)]);
+    if(result?.request_id)items.push(["Request ID",result.request_id.slice(0,8)]);
+    for(const [label,value] of items){const row=node("div");row.append(node("dt",label),node("dd",value));receipt.append(row);}
+  }
 }
 function fieldSource(r, key, saved) {
   const ref = r.evidence?.[key]?.evidence;
@@ -216,7 +282,12 @@ function sellerQuestion(message){
 function addDialogue(label, text){
   const row=node("li");row.append(node("strong",label),node("span",text));
   $("dialogue").append(row);show("conversation",true);show("emptyHistory",false);
-  const items=[...$("dialogue").children];paging.set("historyPager",Math.floor((items.length-1)/2));paginate("historyPager",items,2);
+  displayHistory();
+}
+function displayHistory(){
+  const items=[...$("dialogue").children];
+  if(state.developer){items.forEach(el=>el.hidden=false);show("historyPager",false);}
+  else{paging.set("historyPager",Math.max(0,Math.floor((items.length-1)/2)));paginate("historyPager",items,2);}
 }
 function scoreBar(label, fraction, cutoff){
   const row=node("div","","score-row"), track=node("div","","score-track"),fill=node("i");
@@ -249,11 +320,9 @@ function renderInspector(){
       box.append(card);
     }
     if(clip && v.thresholds)box.append(node("p","Threshold markers: "+cutoffs.side+"% for front/back and "+cutoffs.label+"% for a label close-up.","hint"));
-    const groups=[...box.querySelectorAll(".vision-card")],names=groups.map((_,i)=>"Photo "+(i+1));
     const clues=Object.entries(v.pricing_clues||{});
     if(clues.length){
       const inputs=node("section","","evidence-page");inputs.append(node("h4","Inputs to the interview"));box.append(inputs);
-      groups.push(inputs);names.push("Pricing clues");
       for(const [field,clue] of clues){
         const label=(fields[field]||field)+" · "+clue.candidate;
         const row=node("div","","clue-row");
@@ -266,9 +335,8 @@ function renderInspector(){
     if(extra.length){
       const details=node("section","","evidence-page");details.append(node("h4","Other visual findings"));
       extra.forEach(([field,c])=>details.append(scoreBar(field.replaceAll("_"," ")+" · "+[].concat(c.candidate).join(", "),c.score)));
-      box.append(details);groups.push(details);names.push("Other findings");
+      box.append(details);
     }
-    paginate("visionPager",groups,1,names);
   }
   const q=$("questionPanel");q.replaceChildren();
   if(state.question){
@@ -290,7 +358,16 @@ function renderInspector(){
     Object.entries(p.probabilities).forEach(([band,prob])=>bands.append(scoreBar(band+" SEK",prob)));panel.append(bands);
     panel.append(node("p","pp = percentage points. Each comparison changes one field independently; contributions do not add up to a price in SEK.","hint"));
   }else if(state.mode==="saved"){
-    panel.append(node("p","This historical run did not record per-field price effects. Run a live priced assessment to measure them.","hint"));
+    const saved=state.item.saved,band=saved.price?.band||saved.status;
+    const display=value=>value==="review"?"Human review":value==="out_of_scope"?"Outside scope":value.replace(/(\d)-(\d)/,"$1–$2")+" SEK";
+    if(saved.expected&&saved.baseline){
+      const comparison=node("dl","","comparison");
+      for(const [label,value] of [["Recorded outcome",band],["Expected outcome",saved.expected],["Manual baseline",saved.baseline]]){
+        const row=node("div");row.append(node("dt",label),node("dd",display(value)));comparison.append(row);
+      }
+      panel.append(comparison);
+    }
+    panel.append(node("p",saved.price?saved.price.rule:"The garment was sent for review before pricing.","hint"));
   }else if(state.mode==="done"){
     panel.append(node("p","Pricing was skipped for this decision.","hint"));
   }else panel.append(node("p","The price model runs once the garment details are ready.","hint"));
@@ -299,28 +376,42 @@ function terminal(r,saved=false){
   state.mode=saved?"saved":"done";show("answerBox",false);show("decision",true);show("setup",false);show("inRun",true);
   const priced=r.status==="complete", label=statusNames[r.status]||r.status;
   statePill(saved?"Saved run":label,saved?"saved":r.status);progress(priced?2:1,true);
-  $("runTitle").textContent=priced?"Listing estimate":label;
+  document.querySelector(".assessment").classList.toggle("priced-result",priced);
+  document.querySelector(".assessment").classList.toggle("archived-result",saved);
+  $("runTitle").replaceChildren();
+  if(priced)$("runTitle").append(node("span","Listing estimate","seller-only"),node("span","Garment record","developer-only"));
+  else $("runTitle").textContent=label;
   $("runDescription").textContent=saved?"Recorded Gemini evaluation · "+state.item.id+" · "+r.turns+" "+(r.turns===1?"turn":"turns"):(priced?"Assessment complete. The seller sets the final asking price.":r.message);
   if(saved&&!priced)$("runDescription").textContent+=". The available photos did not establish both required views.";
   show("priceBox",priced);
   $("price").textContent=priced?r.price.band.replace(/(\d)-(\d)/,"$1–$2")+" SEK":"";
-  $("midpoint").textContent=priced?"Suggested starting price · "+r.price.amount+" SEK":"";
+  $("midpoint").replaceChildren();
+  if(priced)$("midpoint").append(node("span","Suggested starting price"),node("strong",r.price.amount+" SEK"));
+  if(!$("dialogue").children.length)$("emptyHistory").textContent="The intake reached a decision without a follow-up question.";
   const box=$("attributes");box.replaceChildren();for(const [key,title] of Object.entries(fields)){
     const v=r.attributes?.[key];if(!priced&&!v)continue;
     const entry=node("div"),value=node("dd",Array.isArray(v)?v.join(", "):v??"Unknown");
     const term=node("dt",title);if(key==="pilling")term.append(guideButton());
     value.append(node("small",fieldSource(r,key,saved),"fact-source"));entry.append(term,value);box.append(entry);
   }
-  metrics(saved?r:state.totals);show("runActions",true);show("rating",!saved);show("fallback",false);controls();renderInspector();
+  show("runActions",true);show("rating",!saved);show("fallback",false);controls();renderInspector();
 }
 function savedRun(){
   const r=state.item.saved;if(!r||state.busy)return;
   openPage("assessment");smallPane(false);
   state.vision=r.vision;state.pricing=null;state.question=null;
-  $("dialogue").replaceChildren();show("conversation",false);
+  r.views.forEach((v,i)=>{if(state.photos[i])Object.assign(state.photos[i],{hint:v.used_view,role:"auto"});});
+  photoDisplay();
+  $("dialogue").replaceChildren();show("conversation",false);show("emptyHistory",true);
   errorText("runError");$("events").replaceChildren();$("traceMode").textContent="Saved Gemini evaluation";
   $("stageVision").textContent="Local CLIP";$("stageIntake").textContent="Gemini";
-  event("Saved request",r.request_id);r.questions.forEach(q=>{event("Seller follow-up",q.question);addDialogue("Recorded question",q.question);});
+  event("Saved request",r.request_id);r.questions.forEach(q=>{
+    if(q.seller_text_this_turn)addDialogue("Seller",q.seller_text_this_turn);
+    if(q.view_corrections&&Object.keys(q.view_corrections).length){
+      addDialogue("Seller · photo views",Object.entries(q.view_corrections).map(([id,side])=>"Photo "+id.replace(/^p/,"")+" · "+side).join(", "));
+    }
+    event("Seller follow-up",q.question);addDialogue("Recorded question",q.question);
+  });
   event("Recorded decision",statusNames[r.status]);terminal(r,true);
 }
 function preparedReply(r){
@@ -357,7 +448,7 @@ async function live(first,finish=false){
         const content=reply||(update.finish?"Finish with these details":Object.entries(update.roles||{}).map(([k,v])=>k.replace("p","Photo ")+" · "+v).join(", "));
         if(content)addDialogue(label,content);
       }
-      state.turn=r;state.totals.tokens+=r.metrics.tokens;state.totals.seconds+=r.metrics.latency_s;state.totals.cost+=r.metrics.cost_eur;
+      state.turn=r;addTurnMetrics(r.metrics);
       r.views.forEach((v,i)=>Object.assign(state.photos[i],{id:v.id,hint:v.hint,role:"auto"}));photoDisplay();
       if(r.status!=="ask"){state.question=null;terminal(r);break;}
       event("Follow-up",r.message);
@@ -368,12 +459,12 @@ async function live(first,finish=false){
         update=preparedReply(r);scripted=true;continue;
       }
       statePill("Your turn");$("runTitle").textContent="One more detail";$("runDescription").textContent=sellerQuestion(r.message);
-      $("reply").value="";show("answerBox",true);show("runActions",true);metrics(state.totals);break;
+      $("reply").value="";show("answerBox",true);show("runActions",true);break;
     }
   }catch(error){
     state.mode="error";statePill("Interrupted","error");$("runTitle").textContent="Assessment interrupted";
     state.rawError=error.message;$("runDescription").textContent="Your garment could not be assessed this time.";errorText("runError",state.developer?error.message:"Please try again in a moment.");
-    show("runActions",true);show("fallback",!isCustom());if(state.totals.tokens)metrics(state.totals);
+    event("Interrupted",error.message);show("runActions",true);show("fallback",!isCustom());
   }finally{state.busy=false;controls();if(!$("answerBox").hidden)$("reply").focus();}
 }
 async function feedback(value){
@@ -447,33 +538,36 @@ async function dashboard(){
     $("driftRows").replaceChildren();d.demo_drift.forEach(r=>addRow($("driftRows"),[(r.input_group==="normal"?"Normal":"Front only")+" · "+r.n,featureNames[r.feature],Number(r.psi).toFixed(3),Number(r.threshold).toFixed(3),r.alert==="True"?"Alert":"Quiet"]));
     $("recent").replaceChildren();d.recent.forEach(r=>addRow($("recent"),[r.id,r.vision,r.provider,statusNames[r.status]||r.status,r.seconds.toFixed(1)+" s"]));
     if(!d.recent.length)addRow($("recent"),["No requests yet","—","—","—","—"]);
-    paginate("recentPager",[...$("recent").children],5);
   }catch(e){$("monitorStatus").textContent=e.message;}finally{$("refresh").disabled=false;}
 }
-function navigate(){const monitor=state.developer && location.hash==="#monitoring";show("studio",!monitor);show("monitoring",monitor);window.scrollTo(0,0);
+function navigate(){
+  if(location.hash==="#developer"&&!state.developer&&state.item){$("devMode").click();return;}
+  const monitor=state.developer && location.hash==="#monitoring";show("studio",!monitor);show("monitoring",monitor);window.scrollTo(0,0);
   for(const [id,active] of [["navStudio",!monitor],["navMonitor",monitor]]){if(active)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current");}
   if(monitor)dashboard();}
 $("devMode").onclick=()=>{
+  if(!state.item)return;
   state.developer=!state.developer;document.body.classList.toggle("developer",state.developer);
   $("devMode").setAttribute("aria-pressed",String(state.developer));
-  if(!state.developer){
+  if(state.developer){
+    openPage("assessment");
+    if(state.mode==="setup"&&state.item?.saved&&$("note").value===state.item.note)savedRun();
+  }else{
     openPage("assessment");
     $("auto").checked=false;
-    if(location.hash==="#monitoring")location.hash="studio";
+    if(["#developer","#monitoring"].includes(location.hash))location.hash="studio";
     if(state.mode==="saved")choose(state.item);
   }
   if(state.mode==="error")errorText("runError",state.developer?state.rawError:"Please try again in a moment.");
   if(state.mode==="live"&&state.busy)$("runDescription").textContent=state.developer?state.activity:"Checking the garment details…";
-  controls();renderInspector();navigate();
+  displayHistory();controls();renderInspector();navigate();
 };
 $("reviewSignal").onclick=()=>{state.signal="review";drawHistory();};
-const driftDetails=document.querySelector(".drift details");
-driftDetails.ontoggle=()=>{driftDetails.querySelector("summary").textContent=driftDetails.open?"Return to the batch comparison":"See PSI measurements and thresholds";};
 $("ratingSignal").onclick=()=>{state.signal="negative";drawHistory();};
 $("guide").onclick=()=>$("notes").showModal();
 $("pillingHelp").onclick=openPillingGuide;
 $("phonePhotos").onclick=()=>smallPane(true);$("phoneAssessment").onclick=()=>smallPane(false);
-$("backAssess").onclick=()=>openPage("assessment",true);
+$("setupLive").onclick=()=>{$("restart").click();$("note").focus({preventScroll:true});};
 $("switchCase").onclick=()=>$("picker").showModal();$("zoom").onclick=()=>{$("lightImg").src=$("hero").src;$("lightImg").alt=$("hero").alt;$("lightTitle").textContent=$("hero").alt;$("lightbox").showModal();};
 document.querySelectorAll("dialog").forEach(d=>{d.querySelector(".close").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d&&!(e.clientX>=d.getBoundingClientRect().left&&e.clientX<=d.getBoundingClientRect().right&&e.clientY>=d.getBoundingClientRect().top&&e.clientY<=d.getBoundingClientRect().bottom))d.close();});});
 document.querySelectorAll(".seg input").forEach(input=>input.onchange=()=>{try{sessionStorage.setItem("selvedge-"+input.name,input.value);}catch{}controls();});

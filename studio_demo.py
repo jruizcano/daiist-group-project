@@ -26,10 +26,13 @@ def catalog():
         cards.append({"id": case_id, "title": title, "note": case["note"], "answers": case["answers"],
                       "roles": case["view_corrections"], "photos": [f"/case/{case_id}/{name}" for name in case["photos"]],
                       "saved": {"status": outputs["intake"]["status"], "price": outputs["pricing"],
+                                "expected": row["expected"], "baseline": row["baseline"],
                                 "attributes": outputs["intake"]["attributes"], "views": outputs["vision"]["views"],
                                 "vision": {**outputs["vision"], "classifier": "clip"},
                                 "questions": json.loads(row["questions"]), "versions": json.loads(row["versions"]),
                                 "turns": int(row["turns"]), "seconds": float(row["latency_s"]),
+                                "usage": json.loads(row["usage"] or "{}"),
+                                "stage_seconds": json.loads(row["stage_seconds"] or "{}"),
                                 "tokens": int(row["tokens"]), "cost": float(row["cost_eur"]),
                                 "request_id": row["request_id"]}})
     priced = [r for r in outcomes.values() if r["kind"] in {"normal", "hard"}]

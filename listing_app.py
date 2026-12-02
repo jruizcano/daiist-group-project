@@ -417,7 +417,8 @@ class Handler(BaseHTTPRequestHandler):
                                      diagnose=diagnose if streaming and payload.get("inspect") is True else None)
                 record = logbook.log_request(result.pop("telemetry"))
                 result["request_id"] = record["id"]
-                result["metrics"] = {field: record[field] for field in ("tokens", "latency_s", "cost_eur", "versions")}
+                result["metrics"] = {field: record[field] for field in
+                                     ("tokens", "latency_s", "cost_eur", "versions", "usage", "stage_seconds")}
                 SESSIONS[result["session"]]["request_id"] = result["request_id"]
             code = 200
         except (ValueError, KeyError, TypeError, UnidentifiedImageError) as exc:
