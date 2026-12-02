@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "heads",
+    "train": 0.885833024540946,
+    "validation": 0.8355548418489426
+  },
+  {
+    "stage": "heads",
+    "train": 0.7975285949904968,
+    "validation": 0.8100954139035292
+  },
+  {
+    "stage": "last_block",
+    "train": 0.7738508746403804,
+    "validation": 0.782448040150737
+  },
+  {
+    "stage": "last_block",
+    "train": 0.7252037291172466,
+    "validation": 0.7684164591088829
+  },
+  {
+    "stage": "last_block",
+    "train": 0.6804201014657166,
+    "validation": 0.7731687075336594
+  }
+]

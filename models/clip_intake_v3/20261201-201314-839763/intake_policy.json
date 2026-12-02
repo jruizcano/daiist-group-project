@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "stains": null,
+    "view": 0.8211232423782349,
+    "type": 0.9479217529296875,
+    "pattern": 0.9539698362350464,
+    "condition": null,
+    "pilling": null,
+    "cut": 0.9561454057693481,
+    "stain_severity": null,
+    "colors": 0.9267027378082275
+  },
+  "hole_variant": "tiles",
+  "hole_threshold": 0.6765360236167908
+}

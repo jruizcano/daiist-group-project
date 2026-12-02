@@ -1,0 +1,105 @@
+{
+  "view": [
+    "front",
+    "back",
+    "brand"
+  ],
+  "type": [
+    "blazer",
+    "blouse",
+    "cardigan",
+    "denim jacket",
+    "dress",
+    "hoodie",
+    "jacket",
+    "jeans",
+    "nightgown",
+    "outerwear",
+    "pajamas",
+    "rain jacket",
+    "rain trousers",
+    "robe",
+    "shirt",
+    "shorts",
+    "skirt",
+    "sweater",
+    "t-shirt",
+    "tank top",
+    "tights",
+    "top",
+    "training top",
+    "trousers",
+    "tunic",
+    "vest",
+    "winter jacket",
+    "winter trousers"
+  ],
+  "pattern": [
+    "animal print",
+    "checkered print",
+    "dots",
+    "embroidered",
+    "floral print",
+    "geometric print",
+    "glitter",
+    "lace",
+    "logo print",
+    "metallic",
+    "none",
+    "other",
+    "plain",
+    "striped",
+    "transparent"
+  ],
+  "condition": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "pilling": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "cut": [
+    "c-collar",
+    "collar",
+    "cropped",
+    "long",
+    "loose",
+    "oversize",
+    "regular",
+    "tight",
+    "turtle neck",
+    "v-collar"
+  ],
+  "stain_severity": [
+    "absent",
+    "minor",
+    "major"
+  ],
+  "colors": [
+    "beige",
+    "black",
+    "blue",
+    "brown",
+    "green",
+    "grey",
+    "multicolor",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "turquoise",
+    "white",
+    "yellow"
+  ],
+  "stains": [
+    "absent",
+    "present"
+  ]
+}

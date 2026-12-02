@@ -1,0 +1,390 @@
+{
+  "catboost_version": "1.2.10",
+  "torch_version": "2.7.1+cu118",
+  "populations": {
+    "General": {
+      "n_train": 21693,
+      "n_validation": 4631,
+      "baseline_validation": {
+        "family": "Ordinal",
+        "penalty": 0.0002,
+        "log_loss": 0.7424801931132088,
+        "accuracy": 0.6888361045130641,
+        "mean_band_error": 0.3437702440077737
+      },
+      "chosen": {
+        "tree_weight": 1.0,
+        "log_loss": 0.6738175425542049,
+        "accuracy": 0.7194990282876269,
+        "mean_band_error": 0.31461887281364714
+      },
+      "ordinal_config": {
+        "family": "Ordinal",
+        "penalty": 2e-05,
+        "log_loss": 0.7368123333400275,
+        "accuracy": 0.6881882962643058,
+        "mean_band_error": 0.34096307492982075
+      },
+      "tree_config": {
+        "family": "CatBoost",
+        "depth": 6,
+        "leaf_penalty": 3,
+        "trees": 440,
+        "log_loss": 0.6738175425542049,
+        "accuracy": 0.7194990282876269,
+        "mean_band_error": 0.31461887281364714
+      },
+      "trials": [
+        {
+          "family": "Ordinal",
+          "penalty": 0.0002,
+          "log_loss": 0.7424801931132088,
+          "accuracy": 0.6888361045130641,
+          "mean_band_error": 0.3437702440077737
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 2e-05,
+          "log_loss": 0.7368123333400275,
+          "accuracy": 0.6881882962643058,
+          "mean_band_error": 0.34096307492982075
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 7e-05,
+          "log_loss": 0.7370461945646213,
+          "accuracy": 0.6871086158497085,
+          "mean_band_error": 0.3418268192614986
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 0.0007,
+          "log_loss": 0.7585029005718952,
+          "accuracy": 0.6933707622543727,
+          "mean_band_error": 0.3446339883394515
+        },
+        {
+          "family": "CatBoost",
+          "depth": 4,
+          "leaf_penalty": 3,
+          "trees": 450,
+          "log_loss": 0.6794960001794415,
+          "accuracy": 0.7160440509609156,
+          "mean_band_error": 0.3198013388037141
+        },
+        {
+          "family": "CatBoost",
+          "depth": 4,
+          "leaf_penalty": 12,
+          "trees": 450,
+          "log_loss": 0.6785980828261223,
+          "accuracy": 0.7166918592096739,
+          "mean_band_error": 0.317857914057439
+        },
+        {
+          "family": "CatBoost",
+          "depth": 6,
+          "leaf_penalty": 3,
+          "trees": 440,
+          "log_loss": 0.6738175425542049,
+          "accuracy": 0.7194990282876269,
+          "mean_band_error": 0.31461887281364714
+        },
+        {
+          "family": "CatBoost",
+          "depth": 6,
+          "leaf_penalty": 12,
+          "trees": 445,
+          "log_loss": 0.6739532002946789,
+          "accuracy": 0.7184193478730296,
+          "mean_band_error": 0.31764197797451954
+        }
+      ],
+      "blends": [
+        {
+          "tree_weight": 0.0,
+          "log_loss": 0.7368123333400275,
+          "accuracy": 0.6881882962643058,
+          "mean_band_error": 0.34096307492982075
+        },
+        {
+          "tree_weight": 0.25,
+          "log_loss": 0.7071419602301197,
+          "accuracy": 0.7002807169077953,
+          "mean_band_error": 0.32735910170589505
+        },
+        {
+          "tree_weight": 0.5,
+          "log_loss": 0.6899345021640395,
+          "accuracy": 0.7110775210537681,
+          "mean_band_error": 0.3163463614770028
+        },
+        {
+          "tree_weight": 0.75,
+          "log_loss": 0.6789187395312449,
+          "accuracy": 0.7121572014683654,
+          "mean_band_error": 0.3191535305549557
+        },
+        {
+          "tree_weight": 1.0,
+          "log_loss": 0.6738175425542049,
+          "accuracy": 0.7194990282876269,
+          "mean_band_error": 0.31461887281364714
+        }
+      ],
+      "n_test": 4665,
+      "test": {
+        "Ordinal baseline": {
+          "log_loss": 0.8241348748118652,
+          "accuracy": 0.6304394426580922,
+          "mean_band_error": 0.4102893890675241,
+          "support": [
+            2508,
+            1636,
+            345,
+            148,
+            25,
+            3
+          ],
+          "hits": [
+            1687,
+            1223,
+            29,
+            2,
+            0,
+            0
+          ],
+          "predicted_counts": [
+            2133,
+            2435,
+            87,
+            10,
+            0,
+            0
+          ]
+        },
+        "Selected": {
+          "log_loss": 0.7496738446499973,
+          "accuracy": 0.6810289389067524,
+          "mean_band_error": 0.3609860664523044,
+          "support": [
+            2508,
+            1636,
+            345,
+            148,
+            25,
+            3
+          ],
+          "hits": [
+            1835,
+            1214,
+            81,
+            38,
+            9,
+            0
+          ],
+          "predicted_counts": [
+            2245,
+            2115,
+            214,
+            72,
+            19,
+            0
+          ]
+        }
+      }
+    },
+    "Station 3 resale": {
+      "n_train": 5000,
+      "n_validation": 1044,
+      "baseline_validation": {
+        "family": "Ordinal",
+        "penalty": 0.0002,
+        "log_loss": 1.151296399262675,
+        "accuracy": 0.4904214559386973,
+        "mean_band_error": 0.5775862068965517
+      },
+      "chosen": {
+        "tree_weight": 0.75,
+        "log_loss": 1.0743582052443057,
+        "accuracy": 0.5574712643678161,
+        "mean_band_error": 0.5019157088122606
+      },
+      "ordinal_config": {
+        "family": "Ordinal",
+        "penalty": 2e-05,
+        "log_loss": 1.1447472647550343,
+        "accuracy": 0.5134099616858238,
+        "mean_band_error": 0.5555555555555556
+      },
+      "tree_config": {
+        "family": "CatBoost",
+        "depth": 4,
+        "leaf_penalty": 3,
+        "trees": 160,
+        "log_loss": 1.083844915338207,
+        "accuracy": 0.5660919540229885,
+        "mean_band_error": 0.5
+      },
+      "trials": [
+        {
+          "family": "Ordinal",
+          "penalty": 0.0002,
+          "log_loss": 1.151296399262675,
+          "accuracy": 0.4904214559386973,
+          "mean_band_error": 0.5775862068965517
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 2e-05,
+          "log_loss": 1.1447472647550343,
+          "accuracy": 0.5134099616858238,
+          "mean_band_error": 0.5555555555555556
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 7e-05,
+          "log_loss": 1.1449423163235812,
+          "accuracy": 0.5095785440613027,
+          "mean_band_error": 0.5584291187739464
+        },
+        {
+          "family": "Ordinal",
+          "penalty": 0.0007,
+          "log_loss": 1.1811928882329183,
+          "accuracy": 0.4616858237547893,
+          "mean_band_error": 0.6187739463601533
+        },
+        {
+          "family": "CatBoost",
+          "depth": 4,
+          "leaf_penalty": 3,
+          "trees": 160,
+          "log_loss": 1.083844915338207,
+          "accuracy": 0.5660919540229885,
+          "mean_band_error": 0.5
+        },
+        {
+          "family": "CatBoost",
+          "depth": 4,
+          "leaf_penalty": 12,
+          "trees": 126,
+          "log_loss": 1.0847484834575856,
+          "accuracy": 0.5574712643678161,
+          "mean_band_error": 0.5086206896551724
+        },
+        {
+          "family": "CatBoost",
+          "depth": 6,
+          "leaf_penalty": 3,
+          "trees": 94,
+          "log_loss": 1.085163638413328,
+          "accuracy": 0.5459770114942529,
+          "mean_band_error": 0.5239463601532567
+        },
+        {
+          "family": "CatBoost",
+          "depth": 6,
+          "leaf_penalty": 12,
+          "trees": 152,
+          "log_loss": 1.0850044506354197,
+          "accuracy": 0.5622605363984674,
+          "mean_band_error": 0.5162835249042146
+        }
+      ],
+      "blends": [
+        {
+          "tree_weight": 0.0,
+          "log_loss": 1.1447472647550343,
+          "accuracy": 0.5134099616858238,
+          "mean_band_error": 0.5555555555555556
+        },
+        {
+          "tree_weight": 0.25,
+          "log_loss": 1.0985634415557057,
+          "accuracy": 0.5201149425287356,
+          "mean_band_error": 0.5440613026819924
+        },
+        {
+          "tree_weight": 0.5,
+          "log_loss": 1.0791785341648905,
+          "accuracy": 0.5325670498084292,
+          "mean_band_error": 0.5296934865900383
+        },
+        {
+          "tree_weight": 0.75,
+          "log_loss": 1.0743582052443057,
+          "accuracy": 0.5574712643678161,
+          "mean_band_error": 0.5019157088122606
+        },
+        {
+          "tree_weight": 1.0,
+          "log_loss": 1.083844915338207,
+          "accuracy": 0.5660919540229885,
+          "mean_band_error": 0.5
+        }
+      ],
+      "n_test": 1091,
+      "test": {
+        "Ordinal baseline": {
+          "log_loss": 1.0786849145089288,
+          "accuracy": 0.5307057745187901,
+          "mean_band_error": 0.538038496791934,
+          "support": [
+            267,
+            470,
+            205,
+            123,
+            23,
+            3
+          ],
+          "hits": [
+            56,
+            441,
+            34,
+            39,
+            9,
+            0
+          ],
+          "predicted_counts": [
+            72,
+            855,
+            79,
+            72,
+            13,
+            0
+          ]
+        },
+        "Selected": {
+          "log_loss": 0.9923537405022661,
+          "accuracy": 0.5765352887259395,
+          "mean_band_error": 0.4766269477543538,
+          "support": [
+            267,
+            470,
+            205,
+            123,
+            23,
+            3
+          ],
+          "hits": [
+            68,
+            418,
+            66,
+            68,
+            9,
+            0
+          ],
+          "predicted_counts": [
+            88,
+            757,
+            124,
+            107,
+            15,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

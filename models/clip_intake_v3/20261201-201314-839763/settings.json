@@ -1,0 +1,21 @@
+{
+  "base": "openai/clip-vit-base-patch16",
+  "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "seed": 42,
+  "head_epochs": 2,
+  "tune_epochs": 3,
+  "train_byte_limit": 8000000000,
+  "train_jpeg_bytes": 7999965077,
+  "train_photos": 26979,
+  "pricing_split_sha256": "90a394bae0f51c0b39ae2c1bed7b1d9dd0a351a95b449a20271750fa029a12e5",
+  "hole_epochs": 10,
+  "garments_per_gpu": 2,
+  "crop_batch_per_gpu": 8,
+  "gpus": [
+    "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  ],
+  "manifest_sha256": "b2be5b37721b5651c670688f37caed668fbbabc3e3341aedec4c1eb96cda8268",
+  "hole_fpr_budget": 0.05,
+  "prefill_precision": 0.95,
+  "min_accepted": 30
+}

@@ -1,6 +1,7 @@
 .DS_Store
 __pycache__/
 .venv/
+/.demo-tools/
 .pytest_cache/
 .ipynb_checkpoints/
 *.pyc
@@ -11,3 +12,13 @@ logs/
 # Never commit your API keys
 .env
 
+
+# Local copy of the Zenodo release
+/data/raw/circular_fashion_v1.tar.gz
+
+# Temporary training features and local job state
+/models/clip_intake_v3/*/hole_features_*.npy
+/models/clip_intake_v3/jobs/
+
+# Local version 3 dataset archive
+/data/raw/clothing_v3.zip
