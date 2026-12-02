@@ -1,21 +1,21 @@
 # Contributions
 
-*Fill this in as you go, not on the last day. It is checked against the commits and against the peer assessment. A first name and a GitHub username are enough: this repo is public.*
-
 ## Members
 
 | First name | GitHub username | Main areas |
 |---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Justo | jruizcano | Garment data, model training and evaluation, and saved models |
+| Javi | To confirm | Garment data, model training and evaluation, and saved models |
+| Nico | NicoMontal | Listing Studio, intake and pricing integration, end-to-end evaluation and monitoring  |
+| Paul | To confirm | Listing Studio, intake and pricing integration, end-to-end evaluation and monitoring  |
 
 ## Log
 
-*One line per piece of work: the date, who did it (more than one name is fine), and what. Code done in pair programming counts for both, even if only one of you committed it.*
-
 | Date | Who | What |
 |---|---|---|
-| | | |
+| 2026-12-02 | Justo & Javi | Explored both releases of the garment dataset and prepared the garment records used in training. |
+| 2026-12-02 | Justo & Javi | Added the training notebooks, saved weights and evaluation results for front/back classification, garment attributes and hole detection. |
+| 2026-12-02 | Justo & Javi | Compared price-band models across stations and added the code that loads the trained CLIP and CatBoost models for inference. |
+| 2026-12-02 | Nico & Paul | Connected photo uploads, the intake agent’s follow-up questions and the pricing model in Listing Studio. Added the local installer, setup guide and recorded demo. |
+| 2026-12-02 | Nico & Paul | Added the end-to-end cases, baseline comparisons, conversation grading rubric, reviewer labels and judge results. |
+| 2026-12-02 | Nico & Paul | Added request logging, drift checks and their recorded results, plus tests for garment intake, replay and routing. |
