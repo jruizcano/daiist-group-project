@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Please can you price these pieces of clothing?",
+  "answers": {
+    "type": "Item 1: Sweater. Item 2: Jacket",
+    "brand": "Item 1: Monki. Item 2: Zara",
+    "cut": "Item 1: Regular. Item 2: Regular, Cropped",
+    "holes": "Item 1: None. Item 2: None",
+    "stains": "Item 1: None. Item 2: None",
+    "pilling": "Item 1: 4 out of 5. Item 2: 4 out of 5",
+    "front": "The front is shown in photo 1 and photo 2.",
+    "back": "I can't provide another view."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "front"
+  }
+}

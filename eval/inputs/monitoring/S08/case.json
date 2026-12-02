@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "Please suggest a listing price for my Calvin Klein sweater. Fit: Turtle neck, Loose. Holes: None. Stains: None. Pilling: 2/5 (5 means none).",
+  "answers": {
+    "type": "Sweater",
+    "brand": "Calvin Klein",
+    "cut": "Turtle neck, Loose",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "2",
+    "front": "Photo 1 shows the front.",
+    "back": "I cannot provide another photo."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

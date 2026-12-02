@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Blue blouse. Brand is Holly And Whyte.",
+  "answers": {
+    "type": "Blouse",
+    "brand": "Holly And Whyte (Lindex)",
+    "cut": "Unknown",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "5 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "The back is shown in photo 2."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

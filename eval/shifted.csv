@@ -1,1 +1,11 @@
-input
+input,source_item
+eval/inputs/monitoring/S01/case.json,station3/dec2023/2023_12_15_12_59_15
+eval/inputs/monitoring/S02/case.json,station3/nov2023/2023_11_10_08_31_46
+eval/inputs/monitoring/S03/case.json,station3/nov2023/2023_11_23_07_33_59
+eval/inputs/monitoring/S04/case.json,station3/jul2023/2023_07_11_09_15_14
+eval/inputs/monitoring/S05/case.json,station3/jul2023/2023_07_21_08_49_51
+eval/inputs/monitoring/S06/case.json,station3/nov2023/2023_11_15_13_55_46
+eval/inputs/monitoring/S07/case.json,station3/sep2023/2023_09_11_07_32_37
+eval/inputs/monitoring/S08/case.json,station3/nov2023/2023_11_09_10_03_09
+eval/inputs/monitoring/S09/case.json,station3/jun2023/2023_06_29_12_56_07
+eval/inputs/monitoring/S10/case.json,station3/nov2023/2023_11_13_10_08_29

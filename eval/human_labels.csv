@@ -1,1 +1,27 @@
-id,label,comment
+id,label,comment,source,request_id
+G01,pass,Seller gave brand up front and the app used it. When the seller did not provide information about the fit the app then moved onto holes and pilling,Justo,d752a6b75d3f44e69fe7401cabd5c919
+G02,fail,The seller showed two front photos. I couldn’t tell which piece the app wanted a back photo of,Justo,71599cd84a3044e5a2705cafdb42ecfb
+G03,pass,It remembered the stains and pilling. It still needed to ask about holes and get the brand and cut,Justo,2af48715b7b04f139ff8ebd1a935659a
+G04,pass,It used the seller’s description of the black H&M dress and let them correct its guess about pilling,Justo,6e7d9608f7e44cc9b0a7df8c2f5bf254
+G05,pass,The seller had already covered the condition. Once the photo view was clear the app only asked about brand and cut,Justo,3e78fd53ca554d7bb4f34e0438bf05aa
+G06,pass,Five questions felt fair because each had a purpose. One gave the seller a chance to confirm the pilling estimate,Justo,f24da796a6f742d0885403bba05fde36
+G07,pass,It remembered Lindex and the loose fit. The seller could point to a front photo they’d already sent,Justo,8df50f3085754aa1bda88c944231aed3
+G08,pass,Asking once for a back photo made sense since the seller had only confirmed the front,Justo,c5d82a8b5fb540d09abd15fae25cb515
+G09,pass,It suggested a fit and made it easy for the seller to say if the guess was off,Justo,54dbea3d572544448d313d9539b4c195
+G10,pass,It remembered the brand and what the seller said about fit and pilling. It asked just once for the missing back photo,Justo,386d1b854eb94cabb9ff145fa4a7854d
+G11,pass,It remembered the skirt had no holes or stains. It asked for the brand and let the seller confirm its guesses about pilling and fit.,Justo,54ec80b2cb304ae1a42df56e6f260384
+G12,pass,It remembered Ralph Lauren and checked whether “a little pilling” meant 4 out of 5. It moved on when the seller was unsure about fit.,Justo,15a94683e13f46c683f1423cb1f1a294
+G13,pass,It kept the seller’s “regular fit” answer and only asked about the brand and condition.,Javier,c3ba60b22db840f9af485ff8a1c4137e
+G16,pass,The seller could point out the front in an existing photo. It remembered the brand and loose V-neck style and asked about holes and pilling.,Javier,39061dcf72e5406ab95e42f48a4acb81
+G17,pass,It asked about holes and the garment’s brand and fit. The seller didn’t have to describe the stain or pilling again.,Javier,8229c3bbc7cb45d0b77368328ca53cbb
+G18,pass,It remembered the regular fit and pilling. Once it confirmed the photo view it only asked about holes and the brand on the label.,Javier,5999e5ea8e944710a319fbb3e00e4c8f
+G19,pass,The seller had already covered the condition. After checking the photo view the app only asked about brand and fit.,Javier,ecd203e5b4b349a9a6fa470d4956ff1f
+G20,fail,The seller answered “Object.” The app asked for the brand again without saying what was unclear.,Javier,dc5cadfc61524e0085681eca4df20366
+G21,pass,It remembered the H&M brand and the seller’s answers about holes and pilling. Stains and fit were still worth asking about.,Javier,9c5e491b01094e3f8071964553fbf0dd
+G22,pass,The seller could change the pilling score from 4 to 3. Asking about fit made sense because “long” only described the length.,Javier,4b0c516e8b0d493d8d27a895900ac48f
+G23,fail,The seller wanted to know what it would cost to fix a hole. The app asked resale questions when it should have said it couldn’t estimate repair costs.,Javier,59d10df1c24341c0806bb5fa6f03444c
+G24,pass,It remembered Crocker and moved on when the seller was unsure about fit. It let them confirm what the photos showed about stains and pilling.,Javier,cbfab6ff497d445c853160502d7dddd7
+G25,pass,It remembered the Guess skirt had no holes or stains. It accepted the seller’s change from 4 to 5 for pilling and moved on to the cut.,Javier,85cad7136f504053bbf3ba36598afa1d
+G26,pass,The seller had already mentioned pilling. Explaining what 1 and 5 meant made it easier to pick a score.,Javier,42ea6ae47c4d42dbaebf90be47e46b0b
+G28,pass,It remembered Gina Tricot and the loose fit. It asked about holes or snags and let the seller check its pilling estimate.,Javier,b596449f46ce4e38a0401e8ec5e354fe
+G29,pass,It remembered the regular fit and the seller’s answers about holes and stains. It asked for the brand and checked its pilling estimate.,Javier,e1d930a1f62a4326a8985e88b99f2b4e

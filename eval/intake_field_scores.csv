@@ -1,0 +1,133 @@
+id,request_id,dataset_item,field,reference_json,logged_json,result
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,type,"""Blouse""","""blouse""",match
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,brand,"""Holly And Whyte (Lindex)""","""[other]""",value_hidden_in_log
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,cut,[],null,reference_missing
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,holes,"""None""","""None""",match
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,stains,"""None""","""No""",match
+G01,d752a6b75d3f44e69fe7401cabd5c919,station3/nov2023/2023_11_30_12_53_31,pilling,5,"""5""",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,type,"""Top""","""top""",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,brand,"""Amisu (New Yorker)""","""amisu (new yorker)""",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,cut,"[""Tight""]","[""tight""]",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,holes,"""None""","""None""",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,stains,"""Minor""","""Minor""",match
+G03,2af48715b7b04f139ff8ebd1a935659a,station3/jun2023/2023_06_21_10_56_56,pilling,4,"""4""",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,type,"""Dress""","""dress""",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,brand,"""H&M""","""h&m""",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,cut,"[""Regular"", ""Loose""]","[""regular"", ""loose""]",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,holes,"""None""","""None""",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,stains,"""None""","""No""",match
+G04,6e7d9608f7e44cc9b0a7df8c2f5bf254,station3/jul2023/2023_07_17_08_32_00,pilling,4,"""4""",match
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,type,"""Trousers""","""trousers""",match
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,brand,"""Ellos""","""ellos""",match
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,cut,"[""Regular"", ""Loose""]","[""loose""]",mismatch
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,holes,"""None""","""None""",match
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,stains,"""None""","""No""",match
+G05,3e78fd53ca554d7bb4f34e0438bf05aa,station3/jul2023/2023_07_03_12_20_46,pilling,4,"""4""",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,type,"""Jeans""","""jeans""",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,brand,"""G-Star Raw""","""g-star raw""",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,cut,"[""Regular"", ""Tight""]","[""regular"", ""tight""]",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,holes,"""None""","""None""",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,stains,"""Minor""","""Minor""",match
+G06,f24da796a6f742d0885403bba05fde36,station3/jul2023/2023_07_12_11_14_14,pilling,4,"""4""",match
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,type,"""Dress""","""dress""",match
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,brand,"""Lindex""","""lindex""",match
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,cut,"[""Loose"", ""V-collar""]","[""loose""]",mismatch
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,holes,"""None""","""None""",match
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,stains,"""None""","""No""",match
+G07,8df50f3085754aa1bda88c944231aed3,station3/jun2023/2023_06_27_13_19_17,pilling,4,"""4""",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,type,"""Blouse""","""blouse""",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,brand,"""Stockhlm""","""stockhlm""",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,cut,"[""Loose"", ""Regular""]","[""loose"", ""regular""]",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,holes,"""None""","""None""",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,stains,"""None""","""No""",match
+G09,54dbea3d572544448d313d9539b4c195,station3/jul2023/2023_07_21_08_36_17,pilling,4,"""2""",mismatch
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,type,"""Skirt""","""skirt""",match
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,brand,"""Lager 157""","""lager 157""",match
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,cut,"[""Regular""]","[""regular""]",match
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,holes,"""None""","""None""",match
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,stains,"""None""","""No""",match
+G11,54ec80b2cb304ae1a42df56e6f260384,station3/nov2023/2023_11_06_13_04_37,pilling,5,"""5""",match
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,type,"""Blouse""","""blouse""",match
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,brand,"""Ralph Lauren""","""ralph lauren""",match
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,cut,[],null,reference_missing
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,holes,"""None""","""None""",match
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,stains,"""None""","""No""",match
+G12,15a94683e13f46c683f1423cb1f1a294,station3/dec2023/2023_12_15_12_47_22,pilling,4,"""4""",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,type,"""Hoodie""","""hoodie""",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,brand,"""Lager 157""","""lager 157""",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,cut,"[""Regular""]","[""regular""]",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,holes,"""None""","""None""",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,stains,"""None""","""No""",match
+G13,c3ba60b22db840f9af485ff8a1c4137e,station3/oct2023/2023_10_10_07_39_47,pilling,4,"""4""",match
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,type,"""Top""","""top""",match
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,brand,"""Lindex""","""lindex""",match
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,cut,"[""V-collar"", ""Loose""]","[""loose""]",mismatch
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,holes,"""None""","""None""",match
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,stains,"""None""","""No""",match
+G16,39061dcf72e5406ab95e42f48a4acb81,station3/oct2023/2023_10_18_10_59_00,pilling,4,"""4""",match
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,type,"""Sweater""","""sweater""",match
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,brand,"""Ralph Lauren""","""ralph lauren""",match
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,cut,[],null,reference_missing
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,holes,"""None""","""None""",match
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,stains,"""Minor""","""Minor""",match
+G17,8229c3bbc7cb45d0b77368328ca53cbb,station3/oct2023/2023_10_11_09_21_19,pilling,2,"""1""",mismatch
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,type,"""T-shirt""","""t-shirt""",match
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,brand,"""Amisu (New Yorker)""","""amisu (new yorker)""",match
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,cut,"[""Regular""]","[""regular""]",match
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,holes,"""None""","""None""",match
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,stains,"""None""","""No""",match
+G18,5999e5ea8e944710a319fbb3e00e4c8f,station3/oct2023/2023_10_06_10_45_00,pilling,3,null,missing_output
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,type,"""Top""","""top""",match
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,brand,"""Name It""","""[other]""",value_hidden_in_log
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,cut,[],null,reference_missing
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,holes,"""None""","""None""",match
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,stains,"""None""","""No""",match
+G19,ecd203e5b4b349a9a6fa470d4956ff1f,station3/dec2023/2023_12_15_13_59_47,pilling,5,"""5""",match
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,type,"""Trousers""","""trousers""",match
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,brand,"""Object""",null,missing_output
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,cut,[],null,reference_missing
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,holes,"""None""","""None""",match
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,stains,"""Minor""","""Minor""",match
+G20,dc5cadfc61524e0085681eca4df20366,station3/nov2023/2023_11_30_08_09_44,pilling,2,"""2""",match
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,type,"""Trousers""","""trousers""",match
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,brand,"""H&M""","""h&m""",match
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,cut,[],null,reference_missing
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,holes,"""None""","""None""",match
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,stains,"""None""","""No""",match
+G21,9c5e491b01094e3f8071964553fbf0dd,station3/sep2023/2023_09_22_13_12_51,pilling,4,"""4""",match
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,type,"""Top""","""top""",match
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,brand,"""Cubus""","""cubus""",match
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,cut,"[""C-collar"", ""Long""]","[""long""]",mismatch
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,holes,"""None""","""None""",match
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,stains,"""Minor""","""Minor""",match
+G22,4b0c516e8b0d493d8d27a895900ac48f,station3/sep2023/2023_09_29_12_47_41,pilling,3,"""3""",match
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,type,"""Denim jacket""","""denim jacket""",match
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,brand,"""Crocker""","""crocker""",match
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,cut,[],null,reference_missing
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,holes,"""None""","""None""",match
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,stains,"""None""","""No""",match
+G24,cbfab6ff497d445c853160502d7dddd7,station3/nov2023/2023_11_17_12_37_14,pilling,4,"""4""",match
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,type,"""Skirt""","""skirt""",match
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,brand,"""Guess""","""guess""",match
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,cut,[],null,reference_missing
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,holes,"""None""","""None""",match
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,stains,"""None""","""No""",match
+G25,85cad7136f504053bbf3ba36598afa1d,station3/nov2023/2023_11_14_10_25_01,pilling,5,"""5""",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,type,"""T-shirt""","""t-shirt""",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,brand,"""Lager 157""","""lager 157""",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,cut,"[""Regular""]","[""regular""]",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,holes,"""None""","""None""",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,stains,"""None""","""No""",match
+G26,42ea6ae47c4d42dbaebf90be47e46b0b,station3/nov2023/2023_11_07_14_06_14,pilling,3,"""3""",match
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,type,"""Trousers""","""trousers""",match
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,brand,"""Gina Tricot""","""gina tricot""",match
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,cut,"[""Regular"", ""Loose""]","[""loose""]",mismatch
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,holes,"""None""","""None""",match
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,stains,"""None""","""No""",match
+G28,b596449f46ce4e38a0401e8ec5e354fe,station3/jul2023/2023_07_03_11_35_16,pilling,4,"""4""",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,type,"""Blazer""","""blazer""",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,brand,"""Tiger Of Sweden""","""tiger of sweden""",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,cut,"[""Regular""]","[""regular""]",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,holes,"""None""","""None""",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,stains,"""None""","""No""",match
+G29,e1d930a1f62a4326a8985e88b99f2b4e,station3/dec2023/2023_12_04_14_21_33,pilling,4,"""4""",match

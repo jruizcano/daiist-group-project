@@ -1,0 +1,29 @@
+Local assignment checker run, 2 December 2026
+
+Entry point        check.py, invoked by analysis/check_with_openai.ipynb
+Intake provider    OpenAI (gpt-6-luna)
+Checker exit code  0 (All checks passed.)
+
+1. The checker found the required environment variables.
+2. It accepted 30 evaluation cases (17 normal, 5 hard, 5 review, 3 out of scope),
+   30 reference inputs and 10 shifted inputs.
+3. G01 produced and logged a 50–100 SEK listing band without human review.
+   The labelled band was 150–250 SEK, so G01 missed the exact-band target.
+   The log recorded 5 OpenAI calls, 8,850 input tokens, 785 output tokens,
+   32.276 seconds end to end and an estimated API cost of EUR 0.000666342.
+4. The drift check returned the following results.
+
+   Inputs         Feature                PSI    Threshold    Alert
+   17 normal      photo_count          0.000        0.737    False
+   17 normal      mean_side_confidence 0.223        0.737    False
+   10 shifted     photo_count         18.419        1.067    True
+   10 shifted     mean_side_confidence 4.009        1.067    True
+
+   The checker reported no alert on the normal batch and an alert on the shifted batch.
+5. The checker warned about the missing App URL in REPORT.md and empty member rows
+   in CONTRIBUTIONS.md. Both were warnings. The local checker exited successfully.
+
+This run tested the OpenAI intake option. The saved 30-case evaluation and human
+conversation grades apply to the original Gemini run. The checker validated the
+30-case file and ran its own test request and drift batches. It did not rescore
+all 30 cases with OpenAI.

@@ -1,0 +1,5 @@
+input_group,n,feature,psi,threshold,alert
+normal,17,photo_count,0.0,0.737,False
+normal,17,mean_side_confidence,0.223,0.737,False
+shifted,10,photo_count,18.419,1.067,True
+shifted,10,mean_side_confidence,4.009,1.067,True

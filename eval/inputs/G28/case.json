@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "These are some loose patterned trousers from Gina Tricot.",
+  "answers": {
+    "type": "Trousers",
+    "brand": "Gina Tricot",
+    "cut": "Regular, Loose",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "4 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "The back is shown in photo 2."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selvedge Listing Studio</title>
+<style>
+:root{color-scheme:light;--green:#204d3c;--ink:#1f3029;--muted:#58695f;--border:#ccd3c8;--paper:#f7f7f1;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+header{background:#173f32;color:#fff}.bar,main{max-width:1120px;margin:auto;padding:0 36px}.bar{height:74px;display:flex;align-items:center;gap:17px}
+.brand{font:italic 36px var(--serif);letter-spacing:-1.6px}.studio{border-left:1px solid #799588;padding-left:17px;font-size:13px;letter-spacing:.08em}
+main{padding-top:48px;padding-bottom:60px}.intro{margin-bottom:30px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(43px,6vw,72px);line-height:1.04;letter-spacing:-.055em}.intro p{margin-top:12px;color:var(--muted);max-width:690px}
+.grid{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(245px,1fr);align-items:start;gap:28px}.panel,.guide{border:1px solid var(--border);border-radius:16px;overflow:hidden}.panel{padding:30px;background:#fff}.guide{background:#e8ecdf}.guide img{width:100%;height:265px;object-fit:contain;display:block;background:#d6d9cd}.guide-body{padding:23px 26px}.guide h2,.panel h2{font-size:29px;letter-spacing:-.045em;line-height:1.13}.guide ol{margin:17px 0;padding-left:22px}.guide li{padding-left:3px;margin:6px 0}.credit{font-size:12px;color:var(--muted)}a{color:inherit;text-underline-offset:2px}
+label,.label{display:block;font-weight:650;font-size:15px}.optional{color:var(--muted);font-weight:400}.drop{position:relative;width:100%;display:grid;place-items:center;gap:5px;border:1.5px dashed #91a797;border-radius:10px;background:#f3f6ef;color:var(--green);padding:24px 12px;cursor:pointer;margin:8px 0 15px;text-align:center}.drop:hover,.over{background:#e7efe4;border-color:var(--green)}.drop svg{width:30px;height:30px}.drop b{font-size:16px}.small{font-size:13px;color:var(--muted)}input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.drop:focus-within,:focus-visible{outline:3px solid #518b74;outline-offset:3px}
+textarea,select{font:inherit;color:var(--ink);background:white;border:1px solid #b7c3b9;border-radius:7px}textarea{width:100%;padding:12px;margin:7px 0 0;min-height:96px;resize:vertical;font-size:15px}textarea::placeholder{color:#65736b}button{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer}.primary,.secondary{padding:12px 19px;border-radius:7px}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#123d2e}.secondary{background:white;border:1px solid #9cad9f;color:var(--green)}button:disabled,input:disabled,select:disabled{opacity:.55;cursor:wait}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}.privacy{margin-top:13px}
+.photos{display:grid;gap:8px;margin-bottom:17px}.photo{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e6e9e1;padding-bottom:8px}.photo img{width:48px;height:54px;object-fit:cover;border-radius:4px}.photo .info{flex:1;min-width:0}.info span{display:block;overflow-wrap:anywhere;font-size:13px}.photo select{font-size:13px;padding:5px;max-width:112px}.remove{border:0;background:none;color:var(--muted);font-size:20px}
+.question,.summary{padding:17px;background:#eef3eb;border-left:3px solid #648872;margin:0 0 21px}.question h2{font:600 13px 'Segoe UI',sans-serif;color:var(--green);margin-bottom:6px}.error{color:#8f2d1f;background:#fff2eb;padding:10px 12px;border-radius:5px;margin-top:12px}.status{color:var(--green);margin-top:9px}
+.amount{color:var(--green);font:clamp(48px,7vw,72px) var(--serif);letter-spacing:-.045em}.result p{margin:8px 0}.result details{margin:18px 0}summary{cursor:pointer;font-weight:600}.result dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px}.result dt{color:var(--muted)}.result dd{margin:0;overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(max-width:740px){.bar,main{padding-left:18px;padding-right:18px}.bar{height:62px}main{padding-top:30px}.grid{grid-template-columns:1fr;gap:18px}.panel{padding:21px}.guide img{height:200px}.intro{margin-bottom:22px}}
+.bar{max-width:1460px}.log-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:white;background:transparent;border:1px solid #819e90;border-radius:7px;padding:8px 12px;font-size:14px}.log-toggle svg{width:18px;height:18px}
+.workspace{max-width:1460px;margin:auto}.workspace.log-open{display:grid;grid-template-columns:clamp(245px,23vw,320px) minmax(0,1fr)}main{width:100%;min-width:0}
+.activity{height:calc(100dvh - 74px);position:sticky;top:0;display:flex;flex-direction:column;border-right:1px solid var(--border);background:#edf1e8;padding:26px 16px 16px 22px}.log-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.log-head h2{font:26px var(--serif);letter-spacing:-.04em}.log-close{background:transparent;color:var(--green);border:0;font-size:22px;line-height:1;padding:8px}.log-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:2px 6px 12px 0}.log-list{list-style:none;padding:0;margin:0}.log-list li{padding:10px 0 12px;border-top:1px solid #cbd4c8;overflow-wrap:anywhere}.log-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--green);font-size:14px}.log-meta time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}.log-list p{font-size:13px;line-height:1.55;margin-top:3px;white-space:pre-line}.log-empty{padding:8px 0;color:var(--muted);font-size:14px}
+@media(min-width:861px) and (max-width:1130px){.log-open .grid{grid-template-columns:minmax(0,1fr)}.log-open .guide{display:grid;grid-template-columns:35% 1fr}.log-open .guide img{height:100%;max-height:250px}}
+@media(max-width:860px){.workspace.log-open{display:block}.activity{position:fixed;left:0;top:0;bottom:0;height:100dvh;width:min(330px,88vw);z-index:5;box-shadow:6px 0 28px #152b1d33}.shade{position:fixed;inset:0;background:#142b2359;z-index:4}.bar{gap:9px}.studio{padding-left:9px}}
+@media(min-width:861px){.shade{display:none}}
+.thresholds{border:0;border-bottom:1px solid var(--border);padding:10px 0 15px;margin:12px 0}.thresholds legend,.log-heading{font:600 15px 'Segoe UI',sans-serif}.thresholds label{display:flex;justify-content:space-between;font-size:13px;margin:7px 0 2px}.thresholds output{font-variant-numeric:tabular-nums;color:var(--green)}.thresholds input{width:100%;margin:2px 0;accent-color:var(--green)}.thresholds p{font-size:12px;color:var(--muted);margin:7px 0 0}.activity{overflow-y:auto}.log-scroll{min-height:75px}
+</style></head>
+<body><header><div class="bar"><span class="brand">Selvedge</span><span class="studio">Listing studio</span><button type="button" class="log-toggle" id="toggleLog" aria-controls="activity" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M8 3v14"/></svg>Developer</button></div></header>
+<div class="workspace" id="workspace"><div id="shade" class="shade" hidden></div>
+<aside class="activity" id="activity" aria-labelledby="activityTitle" hidden><div class="log-head"><h2 id="activityTitle">Developer</h2><button class="log-close" id="closeLog" aria-label="Close developer panel" type="button">×</button></div>
+<fieldset class="thresholds" id="thresholds"><legend>CLIP confidence thresholds</legend>
+<label for="side">Front/back view <output for="side">70%</output></label><input id="side" type="range" min="50" max="100" value="70">
+<label for="label">Label close-up <output for="label">70%</output></label><input id="label" type="range" min="0" max="100" value="70">
+<label for="attribute">Garment attributes <output for="attribute">90%</output></label><input id="attribute" type="range" min="0" max="100" value="90">
+<p>Changes apply on the next assessment or reply. Higher thresholds require stronger model evidence.</p></fieldset>
+<h3 class="log-heading">Activity log</h3>
+<div class="log-scroll" id="logScroll" tabindex="0" aria-label="Activity history"><p class="log-empty" id="logEmpty">Add a garment photo to start the log.</p><ol class="log-list" id="logList" role="log" aria-label="Garment activity" aria-live="polite" aria-relevant="additions"></ol></div></aside>
+<main><div class="intro"><h1>Price a garment</h1><p>Add photos and share what you know. The studio checks the views, follows up on missing details, and suggests a listing price in Swedish kronor.</p></div>
+<div class="grid"><section class="panel" aria-label="Garment intake">
+<form id="form"><div class="question" id="question" hidden><h2>One more detail</h2><p id="prompt"></p></div>
+<span class="label" id="photoLabel">Garment photos</span><label class="drop" id="drop">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10h6l2-3h6l2 3h6v15H5z"/><circle cx="16" cy="17" r="4.3"/></svg>
+<b>Add or drop photos</b><span class="small">JPG, PNG or WebP · Up to 8 photos</span><input aria-labelledby="photoLabel" type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple></label>
+<div class="photos" id="photos"></div>
+<label for="note" id="noteLabel">Garment details <span class="optional">(optional)</span></label>
+<textarea id="note" maxlength="4000" placeholder="For example, a Levi’s denim jacket, lightly worn, with a small hole in the left cuff."></textarea>
+<div class="actions"><button type="submit" class="primary" id="submit">Assess garment &rarr;</button><button type="button" class="secondary" id="finish" hidden>Finish with current details</button></div>
+<p class="small privacy">Photos stay on this computer. Gemini receives CLIP results and your text to clarify pricing details.</p></form>
+<section class="result" id="result" hidden aria-live="polite"><h2 id="outTitle"></h2><div class="amount" id="amount"></div><p id="band"></p><p class="small" id="rule"></p><details id="details"><summary>Garment details used for pricing</summary><dl id="attributes"></dl></details>
+<p>Was this assessment helpful? <button type="button" id="helpful">Yes</button> <button type="button" id="unhelpful">No</button> <span id="feedbackStatus" role="status"></span></p></section>
+<p class="status small" role="status" id="status"></p><p class="error" role="alert" id="error" hidden></p>
+<button type="button" id="reset" class="secondary" hidden>Start a new garment</button></section>
+<aside class="guide"><figure><img src="/photo-guide.jpg" alt="Example of a denim jacket laid flat with its sleeves spread"></figure><div class="guide-body"><h2>Photo guide</h2><ol><li>Lay one garment flat in good light.</li><li>Photograph the whole front and back.</li><li>Include the brand and any holes in your note.</li></ol><p class="credit">Adapted photo by F. Nauman · <a href="https://zenodo.org/records/13788681">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></aside>
+</div></main></div>
+<script>
+const el=id=>document.getElementById(id);
+let pictures=[], turn=null, busy=false;
+const sliders=Array.from(el('thresholds').querySelectorAll('input'));
+function thresholds(){return Object.fromEntries(sliders.map(s=>[s.id,s.valueAsNumber]))}
+function showThreshold(s){
+ document.querySelector('output[for="'+s.id+'"]').value=s.value+'%';
+ s.setAttribute('aria-valuetext',s.value+' percent');
+}
+for(const s of sliders){
+ const stored=sessionStorage.getItem('listing-threshold-'+s.id);
+ if(stored!==null)s.value=stored;
+ showThreshold(s);s.oninput=()=>{showThreshold(s);sessionStorage.setItem('listing-threshold-'+s.id,s.value)};
+}
+const displayError=message=>{el('error').textContent=message;el('error').hidden=!message;if(message)logEvent('Needs attention',message)};
+function element(tag, label, cls){const node=document.createElement(tag);node.textContent=label;if(cls)node.className=cls;return node}
+const narrow=matchMedia('(max-width:860px)');
+function setLog(open){
+ el('workspace').classList.toggle('log-open',open);el('activity').hidden=!open;el('shade').hidden=!open;
+ el('toggleLog').setAttribute('aria-expanded',String(open));
+ const modal=open&&narrow.matches;
+ document.querySelector('main').inert=modal;document.querySelector('header').inert=modal;
+ if(modal)el('closeLog').focus();
+ if(open&&el('logList').childElementCount)el('logScroll').scrollTop=el('logScroll').scrollHeight;
+}
+function closeLog(){setLog(false);el('toggleLog').focus()}
+el('toggleLog').onclick=()=>setLog(el('activity').hidden);el('closeLog').onclick=closeLog;el('shade').onclick=closeLog;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('activity').hidden)closeLog()});
+narrow.addEventListener('change',()=>setLog(false));setLog(false);
+function logEvent(title,message){
+ const scroll=el('logScroll'),follow=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<32;
+ const item=element('li',''),meta=element('div','','log-meta'),now=new Date();
+ const stamp=element('time',now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}));stamp.dateTime=now.toISOString();
+ meta.append(element('strong',title),stamp);item.append(meta,element('p',message));el('logEmpty').hidden=true;el('logList').append(item);
+ if(follow)scroll.scrollTop=scroll.scrollHeight;
+}
+function setBusy(value,message=''){busy=value;for(const control of document.querySelectorAll('main button,main input,main textarea,main select')) control.disabled=value;el('thresholds').disabled=value;el('status').textContent=message}
+function renderPhotos(){
+ const box=el('photos');box.replaceChildren();
+ for(const p of pictures){
+  const row=element('div','','photo'), img=document.createElement('img');img.src=p.url;img.alt='';
+  const info=element('div','','info');info.append(element('span',p.name));
+  if(p.id)info.append(element('span','Current view · '+p.hint.replaceAll('_',' '),'small'));
+  const select=document.createElement('select');select.setAttribute('aria-label','View for '+p.name);
+  for(const [value,title] of [['auto',p.id?'Keep view':'Auto-detect'],['front','Front'],['back','Back'],['detail','Detail']])select.add(new Option(title,value));
+  select.value=p.role;select.onchange=()=>{p.role=select.value};row.append(img,info,select);
+  if(!p.id){const remove=element('button','×','remove');remove.type='button';remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{pictures=pictures.filter(item=>item!==p);logEvent('Photo removed',p.name);renderPhotos()};row.append(remove)}
+  box.append(row);
+ }
+}
+async function prepare(file){
+ if(!['image/jpeg','image/webp','image/png'].includes(file.type))throw Error('Choose a JPG, PNG or WebP photo.');
+ const bitmap=await createImageBitmap(file);
+ try{const scale=Math.min(1,1440/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');
+ ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ return {name:file.name,url:canvas.toDataURL('image/jpeg',.90),role:'auto'};
+ }finally{bitmap.close()}
+}
+async function attach(files){
+ if(busy||!files.length)return;
+ setBusy(true,'Preparing photos…');displayError('');
+ try{if(pictures.length+files.length>8)throw Error('Choose up to eight photos in total.');
+ const batch=[];for(const file of files)batch.push(await prepare(file));pictures.push(...batch);renderPhotos();logEvent('Photos ready',batch.map(p=>p.name).join(', '))}
+ catch(e){displayError(e.message)}finally{el('files').value='';setBusy(false)}
+}
+el('files').onchange=e=>attach(Array.from(e.target.files));el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('over')};
+el('drop').ondragleave=()=>el('drop').classList.remove('over');el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');attach(Array.from(e.dataTransfer.files))};
+function showResult(r){
+ el('form').hidden=true;el('result').hidden=false;el('reset').hidden=false;
+ if(r.status==='out_of_scope'){el('outTitle').textContent='Outside pricing scope';el('band').textContent=r.message;el('details').hidden=true;return}
+ if(r.status==='review'){el('outTitle').textContent='More evidence needed';el('band').textContent=r.message;el('details').hidden=true;return}
+ el('outTitle').textContent='Suggested listing price';el('amount').textContent=r.price.amount+' kr';el('band').textContent='Predicted listing band · '+r.price.band+' SEK';el('rule').textContent=r.price.rule;
+ const dl=el('attributes');for(const key of ['type','brand','cut','pilling','holes','stains']){
+ dl.append(element('dt',key[0].toUpperCase()+key.slice(1)),element('dd',r.attributes[key]??'Unknown'))}
+}
+async function feedback(value){
+ el('helpful').disabled=el('unhelpful').disabled=true;
+ try{
+  const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:turn.session,value})});
+  if(!response.ok)throw Error('Feedback could not be saved.');
+  el('feedbackStatus').textContent='Feedback saved.';
+ }catch(error){el('feedbackStatus').textContent=error.message}
+ finally{el('helpful').disabled=el('unhelpful').disabled=false}
+}
+el('helpful').onclick=()=>feedback(1);el('unhelpful').onclick=()=>feedback(-1);
+async function readAssessment(response){
+ if(!response.ok||!response.headers.get('Content-Type')?.includes('application/x-ndjson')){
+  const result=await response.json();if(!response.ok)throw Error(result.error||'The assessment could not finish.');return result;
+ }
+ const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+ let pending='',result=null;
+ try{
+  while(true){
+   const {value,done}=await reader.read();if(done)break;
+   pending+=value;const lines=pending.split('\n');pending=lines.pop();
+   for(const line of lines){
+    const event=JSON.parse(line);
+    if(event.kind==='activity')logEvent(event.value.title,event.value.message);
+    if(event.kind==='error')throw Error(event.value.error);
+    if(event.kind==='result')result=event.value;
+   }
+  }
+ }finally{reader.releaseLock()}
+ if(!result)throw Error('The connection ended before the assessment arrived.');
+ return result;
+}
+async function send(finish){
+ if(busy)return;displayError('');
+ const text=el('note').value.trim(),fresh=pictures.filter(p=>!p.id),roles=Object.fromEntries(pictures.filter(p=>p.id&&p.role!=='auto').map(p=>[p.id,p.role]));
+ if(!pictures.length){displayError('Add at least one photo to start.');return}
+ const settings=thresholds(),changed=turn&&sliders.some(s=>turn.thresholds?.[s.id]!==settings[s.id]);
+ if(turn&&!finish&&!text&&!fresh.length&&!Object.keys(roles).length&&!changed){displayError('Add an answer, a photo or a view correction to continue.');return}
+ setBusy(true,turn?'Checking the updated garment details…':'Checking photo views and garment details. The first assessment may take a moment…');
+ logEvent(turn?'Reply submitted':'Assessment requested',text||(finish?'Using the details already supplied.':changed?'Applying updated CLIP thresholds.':'Sending the selected photos and view labels.'));
+ try{const response=await fetch('/api/intake',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},body:JSON.stringify({session:turn?.session,turn:turn?.turn,text,roles,finish,thresholds:settings,photos:fresh.map(p=>({data:p.url.split(',')[1],role:p.role}))})});
+ const r=await readAssessment(response);
+ turn=r;r.views.forEach((v,i)=>Object.assign(pictures[i],{id:v.id,hint:v.hint,role:'auto'}));renderPhotos();el('note').value='';
+ if(r.status==='ask'){el('question').hidden=false;el('prompt').textContent=r.message;el('noteLabel').textContent='Your answer';el('note').placeholder='Reply here, add another photo, or correct a photo view above.';el('submit').textContent='Send reply →';el('finish').hidden=false;el('reset').hidden=false}
+ else showResult(r);
+ }catch(e){displayError(e.message)}finally{setBusy(false)}
+ if(turn?.status==='ask'&&!document.querySelector('main').inert)el('note').focus();
+}
+el('form').onsubmit=e=>{e.preventDefault();send(false)};el('finish').onclick=()=>send(true);el('reset').onclick=()=>location.reload();
+</script></body></html>

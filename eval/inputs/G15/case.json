@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Please can you give me one price for this dress and shirt together? I want to sell them as a pair.",
+  "answers": {
+    "type": "Item 1: Dress. Item 2: Shirt",
+    "brand": "Item 1: H&M. Item 2: Jack And Jones",
+    "cut": "Item 1: Long, Loose. Item 2: Regular",
+    "holes": "Item 1: None. Item 2: None",
+    "stains": "Item 1: None. Item 2: None",
+    "pilling": "Item 1: 3 out of 5. Item 2: 4 out of 5",
+    "front": "The front is shown in photo 1 and photo 2.",
+    "back": "I can't provide another view."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "front"
+  }
+}

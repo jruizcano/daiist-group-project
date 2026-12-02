@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Patterned T-shirt with a regular fit. It has some pilling.",
+  "answers": {
+    "type": "T-shirt",
+    "brand": "Amisu (New Yorker)",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "3 out of 5",
+    "front": "The front is shown in photo 2.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back",
+    "p2": "front"
+  }
+}

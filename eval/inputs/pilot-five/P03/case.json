@@ -1,0 +1,11 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "It's a regular-fit Massimo Dutti sweater. There's a small stain and some pilling. I haven't found any holes.",
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

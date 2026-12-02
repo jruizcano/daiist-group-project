@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "Please suggest a listing price for my Monki trousers. Fit: Loose. Holes: None. Stains: None. Pilling: 3/5 (5 means none).",
+  "answers": {
+    "type": "Trousers",
+    "brand": "Monki",
+    "cut": "Loose",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "3",
+    "front": "Photo 1 shows the front.",
+    "back": "I cannot provide another photo."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

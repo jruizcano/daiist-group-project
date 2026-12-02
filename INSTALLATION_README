@@ -1,0 +1,22 @@
+# Run Listing Studio locally
+
+From a Git clone of the project, run this command in the folder containing this file:
+
+    python install_demo.py
+
+On Windows you can use `py install_demo.py`. On macOS or Linux you can use
+`python3 install_demo.py`. Start with Python 3.9 or newer and have Git LFS
+installed for model downloads (https://git-lfs.com).
+
+The launcher fetches the two trained CLIP models and the CatBoost pricing model
+if needed (about 687 MB together), installs the locked Python 3.12 environment
+with uv, and opens Listing Studio at http://127.0.0.1:8770. The models run on
+CPU. You can use the same command on later launches.
+
+For live intake, choose Gemini or OpenAI when prompted and enter your own API
+key. The prompt keeps the key hidden and uses it for this session. The launcher
+also recognises `GEMINI_API_KEY` or `OPEN_AI_KEY` in your environment or local
+`.env`. To try the saved demo without a key, press Enter, choose a prepared
+garment, turn on **Developer mode**, and open **Models → View saved Gemini run**.
+
+Keep the terminal open while using the demo. Press Ctrl+C to stop the server.

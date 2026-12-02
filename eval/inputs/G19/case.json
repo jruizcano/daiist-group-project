@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This is a grey top with no holes, stains or pilling.",
+  "answers": {
+    "type": "Top",
+    "brand": "Name It",
+    "cut": "Unknown",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "5 out of 5",
+    "front": "The front is shown in photo 2.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back",
+    "p2": "front"
+  }
+}

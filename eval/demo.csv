@@ -1,0 +1,2 @@
+id,input,kind,expected,baseline,notes
+skirt_demo,eval/inputs/skirt_demo/case.json,normal,100-150,,Development smoke test. Retailer annotation is held out of the replay.

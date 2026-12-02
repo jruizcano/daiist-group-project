@@ -1,1 +1,31 @@
 id,input,kind,expected,baseline,notes
+G01,eval/inputs/G01/case.json,normal,150-250,100-150, Dataset items station3/nov2023/2023_11_30_12_53_31.
+G02,eval/inputs/G02/case.json,out_of_scope,out_of_scope,out_of_scope,"Submitted request asks for pricing on two garments. No exchange or single bundle price is explicitly requested.  Dataset items station3/nov2023/2023_11_06_08_34_31, station3/oct2023/2023_10_06_09_35_45."
+G03,eval/inputs/G03/case.json,hard,<50,150-250, Dataset items station3/jun2023/2023_06_21_10_56_56.
+G04,eval/inputs/G04/case.json,normal,50-100,150-250, Dataset items station3/jul2023/2023_07_17_08_32_00.
+G05,eval/inputs/G05/case.json,normal,150-250,150-250, Dataset items station3/jul2023/2023_07_03_12_20_46.
+G06,eval/inputs/G06/case.json,hard,150-250,100-150, Dataset items station3/jul2023/2023_07_12_11_14_14.
+G07,eval/inputs/G07/case.json,normal,50-100,150-250, Dataset items station3/jun2023/2023_06_27_13_19_17.
+G08,eval/inputs/G08/case.json,review,review,250-400, Dataset items station3/jul2023/2023_07_21_08_03_08.
+G09,eval/inputs/G09/case.json,normal,>400,100-150, Dataset items station3/jul2023/2023_07_21_08_36_17.
+G10,eval/inputs/G10/case.json,review,review,150-250, Dataset items station3/jul2023/2023_07_21_11_25_37.
+G11,eval/inputs/G11/case.json,normal,50-100,100-150,. Dataset items station3/nov2023/2023_11_06_13_04_37.
+G12,eval/inputs/G12/case.json,normal,100-150,150-250,. Dataset items station3/dec2023/2023_12_15_12_47_22.
+G13,eval/inputs/G13/case.json,normal,<50,100-150,. Dataset items station3/oct2023/2023_10_10_07_39_47.
+G14,eval/inputs/G14/case.json,review,review,review,. Dataset items station3/jun2023/2023_06_22_10_28_46.
+G15,eval/inputs/G15/case.json,out_of_scope,out_of_scope,out_of_scope,". Dataset items station3/jul2023/2023_07_04_09_37_57, station3/nov2023/2023_11_02_12_07_41."
+G16,eval/inputs/G16/case.json,normal,50-100,100-150,. Dataset items station3/oct2023/2023_10_18_10_59_00.
+G17,eval/inputs/G17/case.json,hard,50-100,100-150,. Dataset items station3/oct2023/2023_10_11_09_21_19.
+G18,eval/inputs/G18/case.json,normal,<50,150-250,. Dataset items station3/oct2023/2023_10_06_10_45_00.
+G19,eval/inputs/G19/case.json,normal,<50,100-150,. Dataset items station3/dec2023/2023_12_15_13_59_47.
+G20,eval/inputs/G20/case.json,hard,<50,50-100,. Dataset items station3/nov2023/2023_11_30_08_09_44.
+G21,eval/inputs/G21/case.json,normal,<50,150-250,. Dataset items station3/sep2023/2023_09_22_13_12_51.
+G22,eval/inputs/G22/case.json,hard,50-100,50-100,. Dataset items station3/sep2023/2023_09_29_12_47_41.
+G23,eval/inputs/G23/case.json,out_of_scope,out_of_scope,<50,. Dataset items station3/nov2023/2023_11_06_12_08_51.
+G24,eval/inputs/G24/case.json,normal,50-100,250-400,. Dataset items station3/nov2023/2023_11_17_12_37_14.
+G25,eval/inputs/G25/case.json,normal,100-150,100-150,. Dataset items station3/nov2023/2023_11_14_10_25_01.
+G26,eval/inputs/G26/case.json,normal,<50,100-150,. Dataset items station3/nov2023/2023_11_07_14_06_14.
+G27,eval/inputs/G27/case.json,review,review,review,. Dataset items station3/nov2023/2023_11_06_08_17_04.
+G28,eval/inputs/G28/case.json,normal,<50,150-250,. Dataset items station3/jul2023/2023_07_03_11_35_16.
+G29,eval/inputs/G29/case.json,normal,250-400,250-400,. Dataset items station3/dec2023/2023_12_04_14_21_33.
+G30,eval/inputs/G30/case.json,review,review,review,. Dataset items station3/oct2023/2023_10_24_11_55_05.

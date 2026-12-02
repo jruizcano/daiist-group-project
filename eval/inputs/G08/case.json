@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "These are some Gina Tricot jeans with no holes or stains. They fit regular",
+  "answers": {
+    "type": "Jeans",
+    "brand": "Gina Tricot",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "4 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "I can't provide another view."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Please suggest a listing price for my Soc (Stadium) training top. Fit: Regular. Holes: None. Stains: None. Pilling: 3/5 (5 means none).",
+  "answers": {
+    "type": "Training top",
+    "brand": "Soc (Stadium)",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "3",
+    "front": "Photo 1 shows the front.",
+    "back": "Photo 2 shows the back."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

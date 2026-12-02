@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "Please suggest a listing price for my Gant shirt. Fit: Regular. Holes: None. Stains: None. Pilling: 5/5 (5 means none).",
+  "answers": {
+    "type": "Shirt",
+    "brand": "Gant",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "5",
+    "front": "Photo 1 shows the front.",
+    "back": "I cannot provide another photo."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

@@ -1,0 +1,6 @@
+id,input,kind,expected,baseline,notes
+P01,eval/inputs/pilot-five/P01/case.json,normal,100-150,150-250,"Looks nice and in good condition. Does not have any holes, stains or pilling. I do not recognize the brand so it's not on the more expensive side"
+P02,eval/inputs/pilot-five/P02/case.json,review,review,review,Only one view should be rejected since the back of it could be stained. Should request for further information.
+P03,eval/inputs/pilot-five/P03/case.json,hard,150-250,100-150,Stain and piling will reduce value regardless of brand
+P04,eval/inputs/pilot-five/P04/case.json,out_of_scope,out_of_scope,out_of_scope,They should be sent independently
+P05,eval/inputs/pilot-five/P05/case.json,normal,250-400,review,There is a big stain

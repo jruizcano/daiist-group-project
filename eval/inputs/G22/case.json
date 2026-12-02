@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This is a long cream top. It has a small stain and some pilling.",
+  "answers": {
+    "type": "Top",
+    "brand": "Cubus",
+    "cut": "C-collar, Long",
+    "holes": "None",
+    "stains": "Minor",
+    "pilling": "3 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "The back is shown in photo 2."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

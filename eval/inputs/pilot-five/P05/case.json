@@ -1,0 +1,11 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "I'd like to sell my regular-fit Peak Performance jacket. I haven't noticed any pilling, stains or holes.",
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This cardigan has a big hole. How much would it cost to fix it?",
+  "answers": {
+    "type": "Cardigan",
+    "brand": "Indiska",
+    "cut": "Regular",
+    "holes": "Major",
+    "stains": "None",
+    "pilling": "3 out of 5",
+    "front": "The front is shown in photo 2.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back",
+    "p2": "front"
+  }
+}

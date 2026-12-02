@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "Grey cardigan from New Look. I only have the back photo and can't send another one.",
+  "answers": {
+    "type": "Cardigan",
+    "brand": "New Look",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "3 out of 5",
+    "front": "I can't provide another view.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back"
+  }
+}

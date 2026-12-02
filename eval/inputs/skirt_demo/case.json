@@ -1,0 +1,5 @@
+{
+  "photos": ["photo1.jpg", "photo2.jpg"],
+  "note": "This is an Isolde regular-cut skirt. There are no holes, stains or pilling.",
+  "view_corrections": {"p1": "front", "p2": "back"}
+}

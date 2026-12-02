@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "This top has a tight fit and a turtleneck. I only have the front photo and can't take another one.",
+  "answers": {
+    "type": "Top",
+    "brand": "Samsö",
+    "cut": "Tight, Turtle neck",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "4 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "I can't provide another view."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

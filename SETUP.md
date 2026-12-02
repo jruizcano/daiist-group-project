@@ -88,3 +88,32 @@ uv run python check.py --url <url>        # also wakes your online app and sends
 ```
 
 `check.py` uses the keys in your environment, exactly as the professor will use his. If it fails for you, it will fail when grading too. Before you tag `final`, run it in a **fresh clone** of your fork, with a `.env` holding only the keys listed in `.env.example`. That is the quickest way to find a file you forgot to commit.
+
+## Local garment intake agent
+
+### Replay the grading example
+
+From the repository root, run `uv sync` and set `GEMINI_API_KEY` in your local `.env`. The two example photos are included under `eval/inputs/skirt_demo`. Gemini receives the seller text and local visual predictions. Keep personal information out of examples and notes. By default the EUR charge is zero for a free-tier key. For a paid key, set both effective EUR-per-million token rates in `.env`. The cost covers Gemini usage; local compute and seller time are separate.
+
+The trained assets are stored under `models/` using Git LFS. In a fresh checkout, install Git LFS and run `git lfs install --local` followed by `git lfs pull` from the repository root to download the weights. The adapters load the newest matching local run and record its ID on each request. The raw training archive is unnecessary for inference.
+
+| Directory under `models/` | Files used by the demo |
+|---|---|
+| `front_back/v3/20261201-001728-630678` | `config.json`, `best.safetensors` |
+| `clip_intake_v3/20261201-201314-839763` | `config.json`, `labels.json`, `intake.safetensors`, plus `intake_policy.json` if produced |
+| `pricing_v3/station-benchmark-20261201T160747830820Z` | `benchmark.json`, `stratified-resale.cbm` |
+
+1. Run `uv run python evaluate.py --check-demo` to execute the professor's single-request check on the skirt. This calls `app.serve()`, looks up the returned ID in its temporary logs and validates the record.
+2. Run `uv run python evaluate.py --demo` to log a local request, compare its prediction to the recorded band and save its request ID and measurements in `eval/demo_results.csv`. The development example has no independent seller baseline.
+3. Run `uv run python app.py` and click **Run** to log the same case for local monitoring. Run `uv run python listing_app.py --port 8770 --open` for the interactive presentation studio. One replay request logs a whole encounter. In the interactive studio each submitted turn gets its own request record.
+4. Once the team's case files exist, use `uv run python main.py evaluate`, `uv run python main.py reference` and `uv run python check.py`. The full checker enforces the dataset counts before serving its first normal case. [Garment case format](eval/README.md)
+
+**Presentation studio.** Double-click `Start Listing Studio.cmd` on Windows or use the command above. Open `http://127.0.0.1:8770/`. Start in seller view, price G11 by answering the actual follow-ups, then choose G14 for the missing-view case. The result identifies the source of each garment detail. **Your garment** accepts new uploads.
+
+The **Developer mode** switch in the header reveals the model controls, measured photo scores, interview question, price-band explanation, and **Monitoring**. You can switch views during the same intake. Scripted replies require an explicit selection on each prepared case. **View saved Gemini run** opens the historical result offline; these historical records omit per-field price explanations. **Presenter notes** in the footer gives a six-minute run sheet.
+
+Choose the **photo classifier** and **intake agent** before starting each garment. With **CLIP**, photos stay local. With **OpenAI vision**, the studio sends resized garment photos to OpenAI and bypasses both CLIP checkpoints. OpenAI vision suggestions require seller confirmation. The **Gemini** and **OpenAI** intake options use text and visual findings. All routes use the same local CatBoost pricing model. Keys come from the server environment or the local `.env`: `GEMINI_API_KEY` and optionally `OPEN_AI_KEY`. The presentation initially selects CLIP and OpenAI intake when the OpenAI key is available. The ordinary checker defaults to CLIP and Gemini. Live recordings from other providers should be identified separately from the saved 30-case Gemini evaluation.
+
+For a network failure during the presentation, open the [captioned offline recording](analysis/selvedge_demo.webm) in a browser. It shows live CLIP and OpenAI intake on G11 and G14, followed by monitoring with isolated rehearsal logs.
+
+The terminal intake accepts manual view labels or a binary CLIP checkpoint. For example, run `python intake_agent.py --front front.jpg --back back.jpg --note "Denim jacket, no holes"` in the project Python environment. [Agent instructions](intake_instructions.md)

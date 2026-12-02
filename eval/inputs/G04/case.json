@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This is a black dress from H&M",
+  "answers": {
+    "type": "Dress",
+    "brand": "H&M",
+    "cut": "Regular, Loose",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "4 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "The back is shown in photo 2."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "This is a pink sweater with quite a bit of pilling. I only have this photo of the back.",
+  "answers": {
+    "type": "Sweater",
+    "brand": "Levi'S",
+    "cut": "Regular",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "2 out of 5",
+    "front": "I can't provide another view.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Please suggest a listing price for my Boohoo t-shirt. Fit: None. Holes: None. Stains: None. Pilling: 4/5 (5 means none).",
+  "answers": {
+    "type": "T-shirt",
+    "brand": "Boohoo",
+    "cut": "None",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "4",
+    "front": "Photo 1 shows the front.",
+    "back": "Photo 2 shows the back."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

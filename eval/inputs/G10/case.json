@@ -1,0 +1,19 @@
+{
+  "photos": [
+    "photo1.jpg"
+  ],
+  "note": "This is a white sweater that fits tightly. The brand is polo. It has some piling.",
+  "answers": {
+    "type": "Sweater",
+    "brand": "Polo",
+    "cut": "Regular, Tight",
+    "holes": "None",
+    "stains": "Minor",
+    "pilling": "3 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "I can't provide another view."
+  },
+  "view_corrections": {
+    "p1": "front"
+  }
+}

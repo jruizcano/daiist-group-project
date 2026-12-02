@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This is a black top with a tiny bit of piling and minor stains.",
+  "answers": {
+    "type": "Top",
+    "brand": "Amisu (New Yorker)",
+    "cut": "Tight",
+    "holes": "None",
+    "stains": "Minor",
+    "pilling": "4 out of 5",
+    "front": "The front is shown in photo 2.",
+    "back": "The back is shown in photo 1."
+  },
+  "view_corrections": {
+    "p1": "back",
+    "p2": "front"
+  }
+}

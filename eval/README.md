@@ -1,5 +1,15 @@
 # Evaluation files
 
+## Replaying a garment
+
+Use the repository-relative path of a JSON case beneath `eval/inputs/` in every input column. A case contains a `photos` list of one to eight JPEG, PNG or WebP filenames relative to its own directory. Optional fields are a seller `note`, `answers` keyed by intake topic, and `view_corrections` mapping photo IDs such as `p1` to front, back or detail. The replay starts with automatic photo recognition. Seller corrections are supplied only if intake asks for a missing view. Remaining questions receive the scripted seller response for that topic or finish with the available evidence. Keep expected outcomes and baseline decisions in the CSV.
+
+The development case in `demo.csv` is separate from the team's scored cases. Its two photos and seller facts come from garment `station3/aug2023/2023_08_28_08_42_27` in Farrukh Nauman's *Clothing Dataset for Second-Hand Fashion*, version 3, collected by Wargön Innovation AB and Myrorna AB. The photos were re-encoded as JPEGs without metadata, and the seller note was constructed from the recorded attributes. [Dataset](https://zenodo.org/records/13788681) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+For this product, enter a band (`<50`, `50-100`, `100-150`, `150-250`, `250-400`, `>400`), `review` or `out_of_scope` in `expected`. Record an independently obtained baseline using the same choices. Blank baselines are explicitly excluded from paired comparisons. `main.py evaluate` saves one row per encounter with the baseline, product decision, correctness, latency, usage, stage outputs and any free-text questions. Technical errors count as incorrect. Human timing and review effort can be recorded separately for the business analysis.
+
+For free-text evaluation, author the team's pass/fail rubric in `eval/judge_rubric.txt`. Grade the questions for an entire encounter using one pass/fail label per ID in `human_labels.csv`. Run `uv run python evaluate.py --judge` to grade the saved question turns and measure agreement with the separate human labels. The judge receives curated encounter data and the rubric. Its tokens are recorded separately from product usage.
+
 Inputs are written the same way as in the App tab: text, or the path of a file under `eval/inputs/` (an image, a document…), written from the repo root, e.g. `eval/inputs/case_07.jpg`.
 
 ## `cases.csv`: the end-to-end test set

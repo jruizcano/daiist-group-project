@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "This green sweater has quite a bit of pilling and a small stain.",
+  "answers": {
+    "type": "Sweater",
+    "brand": "Ralph Lauren",
+    "cut": "Unknown",
+    "holes": "None",
+    "stains": "Minor",
+    "pilling": "2 out of 5",
+    "front": "The front is shown in photo 1.",
+    "back": "The back is shown in photo 2."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

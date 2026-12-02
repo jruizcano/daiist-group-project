@@ -132,7 +132,9 @@ def alerts(logs: pd.DataFrame, reference: pd.DataFrame | None) -> list[str]:
     if reference is not None and len(window) >= MIN_WINDOW:
         report = drift(reference, live_features(window))
         for row in report[report["alert"]].itertuples():
-            fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over the last {len(window)} requests.")
+            measured = int(window["f_" + row.feature].count())
+            if measured >= MIN_WINDOW:
+                fired.append(f"Drift in `{row.feature}`: PSI {row.psi} > {row.threshold} over {measured} measured requests.")
     rated = window["feedback"].dropna().astype(float) if not window.empty else pd.Series(dtype=float)
     if len(rated) >= MIN_WINDOW and (rated < 0).mean() > THUMBS_DOWN_ALERT:
         fired.append(f"{(rated < 0).mean():.0%} of the last {len(rated)} rated requests are 👎 (> {THUMBS_DOWN_ALERT:.0%}).")

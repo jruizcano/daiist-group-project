@@ -20,29 +20,35 @@ import pipeline
 env.load_env()
 LOG_TARGET = logbook.start()
 
-TITLE = "Your product's name"  # TODO
-DESCRIPTION = "One sentence: who it is for and what it does."  # TODO
+TITLE = "Selvedge Listing Studio"
+DESCRIPTION = "Replay a garment intake to see its resale price band and the evidence used to price it."
 
 
-def serve(raw_input: str) -> dict:
+def serve(raw_input: str, *, questions=None) -> dict:
     """Run one request through the pipeline, log it, and return the logged record."""
     started = time.perf_counter()
-    result = pipeline.run(raw_input)
+    with logbook.request_attempt("Saved garment intake") as attempts:
+        if raw_input is None or not str(raw_input).strip():
+            raise ValueError("Give me an input first.")
+        result = pipeline.run(raw_input, questions=questions, attempts=attempts)
     return logbook.log_request(result | {"latency_s": round(time.perf_counter() - started, 3)})
 
 
 # --- App tab -----------------------------------------------------------------
 
 def on_run(raw_input):
-    if raw_input is None or not str(raw_input).strip():
-        raise gr.Error("Give me an input first.")
-    record = serve(raw_input)
+    try:
+        record = serve(raw_input)
+    except ValueError as error:
+        raise gr.Error(str(error)) from error
     outputs = record["outputs"]
-    status = "⚠️ **Sent to a person for review.**" if record["review"] else "✅ Handled automatically."
+    price = outputs["pricing"]
+    status = outputs["intake"]["status"].replace("_", " ")
+    summary = f"{price['band']} SEK · suggested listing {price['amount']} kr" if price else status.capitalize()
     return (
-        outputs["component_a"],
-        outputs["component_b"]["reply"],
-        f"{status}  Latency {record['latency_s']} s, cost €{record['cost_eur']:.4f}.",
+        outputs,
+        summary,
+        f"{status.capitalize()} · {record['latency_s']:.1f} s · {record['tokens']} tokens · €{record['cost_eur']:.6f}",
         record["id"],
     )
 
@@ -81,12 +87,11 @@ with gr.Blocks(title=TITLE) as demo:
 
     with gr.Tab("App"):
         request_id = gr.State("")
-        # TODO: your input. For images: gr.Image(type="filepath"); for files: gr.File(type="filepath").
-        raw_input = gr.Textbox(label="Customer message", lines=4)
+        raw_input = gr.Textbox(label="Saved garment case under eval/inputs", value=pipeline.DEMO)
         run_button = gr.Button("Run", variant="primary")
         with gr.Row():
-            out_a = gr.JSON(label="Component A")
-            out_b = gr.Textbox(label="Component B", lines=4)
+            out_a = gr.JSON(label="Vision, intake and pricing")
+            out_b = gr.Textbox(label="Listing decision")
         status = gr.Markdown()
         with gr.Row():
             up = gr.Button("👍")

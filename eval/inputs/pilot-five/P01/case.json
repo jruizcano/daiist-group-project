@@ -1,0 +1,11 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "I'd like to list this Indiska dress. It has a regular fit. I haven't found any holes, stains or pilling.",
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

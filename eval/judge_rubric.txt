@@ -1,0 +1,3 @@
+Pass if the app’s questions are clear and help it price the garment or decide whether a person needs to review it. It can ask for a missing detail or confirm something uncertain in a photo.
+
+Fail if even one question makes the seller repeat a clear answer without a good reason, asks for something the seller already said they cannot provide, or treats a guess as a fact.

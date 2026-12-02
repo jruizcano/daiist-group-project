@@ -1,91 +1,92 @@
-"""
-Your product's logic: the two components and how one feeds the other.
-
-Everything here is a PLACEHOLDER so the template runs end to end without any
-key: component A is a keyword "classifier" and component B a canned "writer".
-Replace both with your real components (or import them from your own modules)
-but keep what `run()` returns, because app.py, evaluate.py, main.py and
-check.py all read it:
-
-    run(raw_input) -> {
-        "input_summary": str,          # short, no personal data: it is logged
-        "features": {name: number},    # what the drift check watches
-        "outputs": {component: ...},   # each component's output, JSON-serialisable
-        "versions": {component: str},  # model and prompt versions
-        "review": bool,                # does this case go to a person?
-        "tokens": int,                 # tokens spent on this request (0 if none)
-        "cost_eur": float,             # cost of this request in euros
-    }
-
-`raw_input` is what the App tab's input gives you: text, or a file path if you
-switch the input to gr.Image / gr.File with type="filepath". The `input` column
-of eval/cases.csv uses the same convention.
-"""
-
+"""Replay a saved seller encounter through the same intake used by Listing Studio."""
+import base64
+import json
 from pathlib import Path
+from time import perf_counter
 
-VERSIONS = {
-    "component_a": "placeholder-keywords-v0",
-    "component_b": "placeholder-template-v0",
-}
+from listing_app import advance
 
-# Placeholder thresholds. Yours must be justified in REPORT.md.
-REVIEW_BELOW_CONFIDENCE = 0.6
-
-_NEGATIVE = {"broken", "late", "missing", "wrong", "refund", "bad", "problem", "error"}
-_POSITIVE = {"thanks", "great", "perfect", "fine", "good", "works"}
+ROOT = Path(__file__).resolve().parent
+INPUTS = ROOT / "eval" / "inputs"
+DEMO = "eval/inputs/skirt_demo/case.json"
 
 
-def read_input(raw_input: str) -> str:
-    """Text as it is; for a file path, the file's text. Replace for images."""
-    path = Path(str(raw_input))
-    if len(str(raw_input)) < 300 and path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    return str(raw_input)
+def case_file(base, name, suffixes):
+    if not isinstance(name, str) or not name or Path(name).is_absolute():
+        raise ValueError("Use a relative case or photo path under eval/inputs.")
+    path = (base / name).resolve()
+    if not path.is_relative_to(INPUTS.resolve()) or path.suffix.lower() not in suffixes or not path.is_file():
+        raise ValueError(f"Expected an existing {', '.join(sorted(suffixes))} file under eval/inputs.")
+    return path
 
 
-def input_features(text: str) -> dict[str, float]:
-    """Numbers that describe the input, for the drift check (lengths, brightness, language...)."""
-    words = text.split()
-    letters = [c for c in text if c.isalpha()]
-    return {
-        "n_words": float(len(words)),
-        "share_uppercase": sum(c.isupper() for c in letters) / len(letters) if letters else 0.0,
-    }
+def load_case(raw_input):
+    case_path = case_file(ROOT, raw_input, {".json"})
+    if case_path.stat().st_size > 64_000:
+        raise ValueError("This garment case is too large.")
+    case = json.loads(case_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(case, dict) or set(case) - {"photos", "note", "answers", "view_corrections"}:
+        raise ValueError("A case accepts only photos, note, answers and view_corrections.")
+    photos = case.get("photos")
+    if not isinstance(photos, list) or not 1 <= len(photos) <= 8:
+        raise ValueError("Supply one to eight garment photos.")
+    uploads = []
+    for name in photos:
+        path = case_file(case_path.parent, name, {".jpg", ".jpeg", ".png", ".webp"})
+        if path.stat().st_size > 4_000_000:
+            raise ValueError("A photo exceeds the studio's upload limit.")
+        uploads.append({"data": base64.b64encode(path.read_bytes()).decode("ascii")})
+    note = case.get("note", "")
+    answers = case.get("answers", {})
+    roles = case.get("view_corrections", {})
+    if not isinstance(note, str) or not isinstance(answers, dict) or not isinstance(roles, dict):
+        raise ValueError("Use a text note, answers by topic and photo IDs for view corrections.")
+    if any(key not in {"type", "holes", "brand", "stains", "pilling", "cut", "front", "back"}
+           or not isinstance(value, str) or not value.strip() for key, value in answers.items()):
+        raise ValueError("Each seller answer must be nonempty text keyed by a supported topic.")
+    valid_ids = {f"p{i}" for i in range(1, len(uploads) + 1)}
+    if any(key not in valid_ids or role not in {"front", "back", "detail"} for key, role in roles.items()):
+        raise ValueError("Invalid seller photo correction.")
+    return uploads, note, answers, roles
 
 
-def component_a(text: str) -> dict:
-    """PLACEHOLDER first component: label the input and say how sure it is."""
-    words = {w.strip(".,!?;:").lower() for w in text.split()}
-    negative, positive = len(words & _NEGATIVE), len(words & _POSITIVE)
-    if negative == positive:
-        return {"label": "unclear", "confidence": 0.5}
-    label = "complaint" if negative > positive else "no_issue"
-    confidence = 0.5 + 0.5 * abs(negative - positive) / (negative + positive)
-    return {"label": label, "confidence": round(confidence, 3)}
+def run(raw_input, *, questions=None, attempts=None):
+    """Return one terminal record. Optional free-text questions are for consented evaluation fixtures only."""
+    started = perf_counter()
+    photos, note, answers, roles = load_case(raw_input)
+    sessions = {}
+    payload = {"photos": photos, "text": note}
+    turns = []
+    skipped = set()
+    while True:
+        telemetry = {}
+        if attempts is not None:
+            attempts.append(telemetry)
+        reply = advance(payload, sessions=sessions, telemetry=telemetry)
+        turns.append(reply["telemetry"])
+        if reply["status"] != "ask":
+            break
+        topic = reply["topic"]
+        if questions is not None:
+            questions.append({"seller_text_this_turn": payload.get("text", ""),
+                              "view_corrections": payload.get("roles", {}), "topic": topic,
+                              "question": reply["message"], "known_fields": reply["telemetry"]["outputs"]["intake"]["attributes"]})
+        payload = {"session": reply["session"], "turn": reply["turn"]}
+        if topic in {"front", "back"} and roles:
+            payload["roles"], roles = roles, {}
+        elif topic in answers:
+            payload["text"] = answers.pop(topic)
+        elif answers and topic not in {"front", "back"} and topic not in skipped:
+            payload["text"] = "unknown"
+            skipped.add(topic)
+        else:
+            payload["finish"] = True
 
-
-def component_b(text: str, a: dict) -> dict:
-    """PLACEHOLDER second component: uses component A's output to write a reply."""
-    replies = {
-        "complaint": "We are sorry about the problem. We will contact you within 48 hours.",
-        "no_issue": "Thank you for your message. No action is needed.",
-        "unclear": "Thank you. A member of the team will review your message.",
-    }
-    return {"reply": replies[a["label"]], "tokens": 0}
-
-
-def run(raw_input: str) -> dict:
-    text = read_input(raw_input)
-    a = component_a(text)
-    b = component_b(text, a)
-    features = input_features(text) | {"confidence": a["confidence"]}
-    return {
-        "input_summary": text[:120],
-        "features": features,
-        "outputs": {"component_a": a, "component_b": b},
-        "versions": VERSIONS,
-        "review": a["confidence"] < REVIEW_BELOW_CONFIDENCE,
-        "tokens": b["tokens"],
-        "cost_eur": 0.0,
-    }
+    record = dict(turns[-1])
+    record["turns"] = len(turns)
+    record["latency_s"] = perf_counter() - started
+    record["tokens"] = sum(row["tokens"] for row in turns)
+    record["cost_eur"] = sum(row["cost_eur"] for row in turns)
+    for field in ("usage", "stage_seconds"):
+        record[field] = {key: sum(row[field][key] for row in turns) for key in record[field]}
+    return record

@@ -1,0 +1,21 @@
+{
+  "photos": [
+    "photo1.jpg",
+    "photo2.jpg"
+  ],
+  "note": "Please suggest a listing price for my Peak Performance sweater. Fit: . Holes: None. Stains: None. Pilling: 5/5 (5 means none).",
+  "answers": {
+    "type": "Sweater",
+    "brand": "Peak Performance",
+    "cut": "unknown",
+    "holes": "None",
+    "stains": "None",
+    "pilling": "5",
+    "front": "Photo 1 shows the front.",
+    "back": "Photo 2 shows the back."
+  },
+  "view_corrections": {
+    "p1": "front",
+    "p2": "back"
+  }
+}

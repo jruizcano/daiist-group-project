@@ -18,7 +18,9 @@ app on your laptop shows them too. See SETUP.md, "Logs".
 import json
 import os
 import threading
+import time
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -86,6 +88,40 @@ def start() -> str:
 
 
 # --- Writing -------------------------------------------------------------------
+
+@contextmanager
+def request_attempt(source):
+    """Keep the original exception visible and link it to one privacy-safe failure log."""
+    started = time.perf_counter()
+    turns = []
+    try:
+        yield turns
+    except Exception as error:
+        last = turns[-1] if turns else {}
+        elapsed = time.perf_counter() - started
+        usage, seconds = {}, {}
+        for turn in turns:
+            for name, total in (("usage", usage), ("stage_seconds", seconds)):
+                for key, value in turn.get(name, {}).items():
+                    total[key] = total.get(key, 0) + value
+        seconds["vision_and_intake_overhead"] = max(0, elapsed - sum(seconds.get(stage, 0) for stage in
+                                                                     ("gemini", "openai", "openai_vision", "pricing")))
+        failure = {"stage": last.get("active_stage", "input"), "type": type(error).__name__}
+        if hasattr(error, "http_status"):
+            failure["http_status"] = error.http_status
+        # Exception messages, paths, photos and seller text may contain personal data.
+        error.logged_record = log_request({
+            "status": "error", "error": failure, "review": False,
+            "classifier": last.get("classifier"), "intake_provider": last.get("intake_provider"),
+            "input_summary": last.get("input_summary", source),
+            "features": last.get("features", {}), "versions": last.get("versions", {}),
+            "outputs": last.get("outputs", {"vision": None, "intake": None, "pricing": None}),
+            "latency_s": elapsed, "turns": len(turns), "stage_seconds": seconds,
+            "tokens": sum(t.get("tokens", 0) for t in turns),
+            "cost_eur": sum(t.get("cost_eur", 0) for t in turns),
+            "usage": usage, "usage_complete": all(not t.get("usage_pending") for t in turns),
+        })
+        raise
 
 def _write(table: str, record: dict) -> None:
     if database_url():
